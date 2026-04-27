@@ -1,0 +1,31 @@
+id,class,question,latency_seconds
+Q01,local_specific,What is the operating temperature range of the Honeywell XNX Universal Transmitter?,12.24
+Q02,local_specific,What is the weight of the Honeywell Xenon 1902 barcode scanner?,3.78
+Q03,local_specific,What is the unlock password for the keypad lockout on the T4 Pro thermostat?,3.07
+Q04,local_specific,What is the maximum segment length for the BACnet TB3026B MS/TP LAN?,3.76
+Q05,local_specific,What protection rating does the Xenon 1902 scanner have?,4.12
+Q06,local_specific,What is the warranty period for the RTH2300 series thermostat?,3.78
+Q07,local_specific,What housing material is the XNX Universal Transmitter made of?,3.77
+Q08,local_specific,What phone number is used to order XNX parts from Honeywell?,2.88
+Q09,local_global,Which Honeywell thermostats require 24 VAC power and which ones run on AA batteries?,9.76
+Q10,local_global,Which Honeywell products include compressor protection?,6.59
+Q11,local_global,Which Honeywell products require a C-wire for installation?,5.73
+Q12,local_global,Which Honeywell products are designed for hazardous industrial environments?,10.67
+Q13,local_global,Which Honeywell products support remote access or Wi-Fi connectivity?,8.11
+Q14,local_global,Which Honeywell products come with lithium batteries?,5.41
+Q15,local_global,Which Honeywell products can be integrated into building automation or industrial networks?,10.4
+Q16,local_global,Which Honeywell products are explicitly NOT compatible with 120/240 volt systems?,4.91
+Q17,global_specific,How do Honeywell's home thermostats differ from their commercial thermostats in terms of features and installation requirements?,11.37
+Q18,global_specific,What are the common design principles across Honeywell's industrial safety products?,9.06
+Q19,global_specific,Compare the connectivity and communication options across Honeywell's thermostat product line.,12.75
+Q20,global_specific,"What are the key differences between Honeywell's programmable thermostats in the entry-level, mid-tier, and Wi-Fi-connected segments?",10.22
+Q21,global_specific,Summarize the power and voltage requirements across all Honeywell thermostats in the catalog.,13.06
+Q22,global_specific,"Across the product catalog, which categories target residential users versus enterprise or industrial users?",7.02
+Q23,global_specific,What certifications and compliance standards are referenced across Honeywell's industrial products?,5.36
+Q24,global_thematic,What patterns do you see in how Honeywell approaches product safety across this catalog?,10.62
+Q25,global_thematic,How does Honeywell balance ease-of-use and professional installation requirements across its product portfolio?,7.33
+Q26,global_thematic,"What themes emerge in how Honeywell communicates warranty, support, and customer service across its products?",8.73
+Q27,global_thematic,"What is the overall product strategy Honeywell appears to follow, based on the diversity of products in this catalog?",5.52
+Q28,global_thematic,"What recurring engineering or design philosophies can be identified across Honeywell's building, safety, and industrial product lines?",10.45
+Q29,global_thematic,"How does Honeywell handle environmental and operational constraints (temperature, humidity, hazardous conditions) across its diverse product offerings?",8.73
+Q30,global_thematic,What common themes appear in the target users and deployment contexts across Honeywell's entire product catalog?,10.35

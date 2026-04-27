@@ -1,0 +1,270 @@
+{
+  "domain": "honeywell_products",
+  "total_entity_nodes": 25,
+  "total_chunks": 7,
+  "total_from_chunk_edges": 16,
+  "entity_labels": [
+    {
+      "label": "__KGBuilder__",
+      "cnt": 25
+    },
+    {
+      "label": "__Entity__",
+      "cnt": 16
+    },
+    {
+      "label": "Chunk",
+      "cnt": 7
+    },
+    {
+      "label": "Product",
+      "cnt": 7
+    },
+    {
+      "label": "ProductivitySoftware",
+      "cnt": 4
+    },
+    {
+      "label": "Document",
+      "cnt": 2
+    },
+    {
+      "label": "Company",
+      "cnt": 2
+    },
+    {
+      "label": "CommercialBuildingControl",
+      "cnt": 1
+    },
+    {
+      "label": "Location",
+      "cnt": 1
+    },
+    {
+      "label": "CloudService",
+      "cnt": 1
+    }
+  ],
+  "relationship_types": [
+    {
+      "rel_type": "FROM_DOCUMENT",
+      "cnt": 7
+    },
+    {
+      "rel_type": "NEXT_CHUNK",
+      "cnt": 5
+    },
+    {
+      "rel_type": "hasCategory",
+      "cnt": 4
+    },
+    {
+      "rel_type": "hasHeadquarters",
+      "cnt": 1
+    },
+    {
+      "rel_type": "producedBy",
+      "cnt": 1
+    }
+  ],
+  "top_entities_by_degree": [
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0",
+      "labels": [
+        "__KGBuilder__",
+        "Document"
+      ],
+      "degree": 5
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 3
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 3
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 3
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:6",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:18",
+      "labels": [
+        "__KGBuilder__",
+        "Document"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:15",
+      "labels": [
+        "__KGBuilder__",
+        "__Entity__",
+        "Company"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:8",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:7",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:14",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:13",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:17",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:16",
+      "labels": [
+        "__KGBuilder__",
+        "__Entity__",
+        "Location"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "Gas Detection Software",
+      "labels": [
+        "__KGBuilder__",
+        "__Entity__",
+        "ProductivitySoftware"
+      ],
+      "degree": 0
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:11",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 0
+    },
+    {
+      "name": "Honeywell BACnet Fixed Function Thermostat (TB3026B)",
+      "labels": [
+        "__KGBuilder__",
+        "__Entity__",
+        "CommercialBuildingControl"
+      ],
+      "degree": 0
+    }
+  ],
+  "sample_triples": [
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "relationship": "FROM_DOCUMENT",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "relationship": "NEXT_CHUNK",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+      "relationship": "FROM_DOCUMENT",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+      "relationship": "NEXT_CHUNK",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+      "relationship": "FROM_DOCUMENT",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0"
+    }
+  ]
+}

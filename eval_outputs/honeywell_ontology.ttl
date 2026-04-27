@@ -1,0 +1,187 @@
+@prefix ex: <http://example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:BarcodeScanner a owl:Class ;
+    rdfs:label "Barcode Scanner" ;
+    rdfs:comment "Devices used to read barcodes." ;
+    rdfs:subClassOf ex:Product .
+
+ex:CommercialBuildingControl a owl:Class ;
+    rdfs:label "Commercial Building Control" ;
+    rdfs:comment "Systems used for controlling commercial building environments." ;
+    rdfs:subClassOf ex:Product .
+
+ex:GasDetectionDevice a owl:Class ;
+    rdfs:label "Gas Detection Device" ;
+    rdfs:comment "Devices used to detect the presence of gases." ;
+    rdfs:subClassOf ex:Product .
+
+ex:ProductivitySoftware a owl:Class ;
+    rdfs:label "Productivity Software" ;
+    rdfs:comment "Software designed to help users produce information." ;
+    rdfs:subClassOf ex:Software .
+
+ex:SecuritySystem a owl:Class ;
+    rdfs:label "Security System" ;
+    rdfs:comment "Systems designed to protect property and individuals." ;
+    rdfs:subClassOf ex:Product .
+
+ex:Thermostat a owl:Class ;
+    rdfs:label "Thermostat" ;
+    rdfs:comment "A device that regulates the temperature of a system." ;
+    rdfs:subClassOf ex:Product .
+
+ex:hasAddress a owl:DatatypeProperty ;
+    rdfs:label "has address" ;
+    rdfs:comment "The address of the location." ;
+    rdfs:domain ex:Location ;
+    rdfs:range xsd:string .
+
+ex:hasCategory a owl:ObjectProperty ;
+    rdfs:label "has category" ;
+    rdfs:comment "The category to which the product belongs." ;
+    rdfs:domain ex:Product ;
+    rdfs:range ex:Product .
+
+ex:hasConnectivity a owl:DatatypeProperty ;
+    rdfs:label "has connectivity" ;
+    rdfs:comment "Connectivity options for the hardware accessory." ;
+    rdfs:domain ex:HardwareAccessory ;
+    rdfs:range xsd:string .
+
+ex:hasContactNumber a owl:DatatypeProperty ;
+    rdfs:label "has contact number" ;
+    rdfs:comment "The contact number for the company." ;
+    rdfs:domain ex:Company ;
+    rdfs:range xsd:string .
+
+ex:hasDescription a owl:DatatypeProperty ;
+    rdfs:label "has description" ;
+    rdfs:comment "A description of the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasDimensions a owl:DatatypeProperty ;
+    rdfs:label "has dimensions" ;
+    rdfs:comment "The dimensions of the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasFeature a owl:ObjectProperty ;
+    rdfs:label "has feature" ;
+    rdfs:comment "Features associated with the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasHeadquarters a owl:ObjectProperty ;
+    rdfs:label "has headquarters" ;
+    rdfs:comment "The headquarters location of the company." ;
+    rdfs:domain ex:Company ;
+    rdfs:range ex:Location .
+
+ex:hasInclusion a owl:DatatypeProperty ;
+    rdfs:label "has inclusion" ;
+    rdfs:comment "Inclusions provided with the cloud service." ;
+    rdfs:domain ex:CloudService ;
+    rdfs:range xsd:string .
+
+ex:hasInstallationRequirements a owl:DatatypeProperty ;
+    rdfs:label "has installation requirements" ;
+    rdfs:comment "Installation requirements for the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasKeyFeatures a owl:DatatypeProperty ;
+    rdfs:label "has key features" ;
+    rdfs:comment "Key features of the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasName a owl:DatatypeProperty ;
+    rdfs:label "has name" ;
+    rdfs:comment "The name of the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasOperatingSystem a owl:DatatypeProperty ;
+    rdfs:label "has operating system" ;
+    rdfs:comment "Operating systems compatible with the software." ;
+    rdfs:domain ex:Software ;
+    rdfs:range xsd:string .
+
+ex:hasPowerRequirement a owl:DatatypeProperty ;
+    rdfs:label "has power requirement" ;
+    rdfs:comment "The power requirements for the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasPrice a owl:DatatypeProperty ;
+    rdfs:label "has price" ;
+    rdfs:comment "The price of the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:float .
+
+ex:hasRegion a owl:DatatypeProperty ;
+    rdfs:label "has region" ;
+    rdfs:comment "Regions where the cloud service is available." ;
+    rdfs:domain ex:CloudService ;
+    rdfs:range xsd:string .
+
+ex:hasSystemCompatibility a owl:DatatypeProperty ;
+    rdfs:label "has system compatibility" ;
+    rdfs:comment "The systems with which the product is compatible." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasWarranty a owl:DatatypeProperty ;
+    rdfs:label "has warranty" ;
+    rdfs:comment "Warranty information for the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:string .
+
+ex:hasWebsite a owl:DatatypeProperty ;
+    rdfs:label "has website" ;
+    rdfs:comment "The website of the company." ;
+    rdfs:domain ex:Company ;
+    rdfs:range xsd:string .
+
+ex:hasWeight a owl:DatatypeProperty ;
+    rdfs:label "has weight" ;
+    rdfs:comment "The weight of the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range xsd:float .
+
+ex:producedBy a owl:ObjectProperty ;
+    rdfs:label "produced by" ;
+    rdfs:comment "The company that produces the product." ;
+    rdfs:domain ex:Product ;
+    rdfs:range ex:Company .
+
+ex:HardwareAccessory a owl:Class ;
+    rdfs:label "Hardware Accessory" ;
+    rdfs:comment "Physical devices that enhance computer functionality." ;
+    rdfs:subClassOf ex:Product .
+
+ex:CloudService a owl:Class ;
+    rdfs:label "Cloud Service" ;
+    rdfs:comment "Services provided over the internet." ;
+    rdfs:subClassOf ex:Product .
+
+ex:Location a owl:Class ;
+    rdfs:label "Location" ;
+    rdfs:comment "A place where something is situated." .
+
+ex:Software a owl:Class ;
+    rdfs:label "Software" ;
+    rdfs:comment "Programs and applications designed for computers." .
+
+ex:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:comment "An organization that produces products." .
+
+ex:Product a owl:Class ;
+    rdfs:label "Product" ;
+    rdfs:comment "A general class representing products." .
+
