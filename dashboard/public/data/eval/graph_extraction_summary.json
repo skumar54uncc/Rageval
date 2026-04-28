@@ -1,0 +1,305 @@
+{
+  "domain": "honeywell_products",
+  "total_entity_nodes": 60,
+  "total_chunks": 7,
+  "total_from_chunk_edges": 16,
+  "total_claims": 35,
+  "entity_labels": [
+    {
+      "label": "Claim",
+      "cnt": 35
+    },
+    {
+      "label": "__KGBuilder__",
+      "cnt": 25
+    },
+    {
+      "label": "__Entity__",
+      "cnt": 16
+    },
+    {
+      "label": "Chunk",
+      "cnt": 7
+    },
+    {
+      "label": "Product",
+      "cnt": 7
+    },
+    {
+      "label": "ProductivitySoftware",
+      "cnt": 4
+    },
+    {
+      "label": "Document",
+      "cnt": 2
+    },
+    {
+      "label": "Company",
+      "cnt": 2
+    },
+    {
+      "label": "CommercialBuildingControl",
+      "cnt": 1
+    },
+    {
+      "label": "Location",
+      "cnt": 1
+    },
+    {
+      "label": "CloudService",
+      "cnt": 1
+    }
+  ],
+  "relationship_types": [
+    {
+      "rel_type": "HAS_CLAIM",
+      "cnt": 35
+    },
+    {
+      "rel_type": "FROM_DOCUMENT",
+      "cnt": 7
+    },
+    {
+      "rel_type": "NEXT_CHUNK",
+      "cnt": 5
+    },
+    {
+      "rel_type": "hasCategory",
+      "cnt": 4
+    },
+    {
+      "rel_type": "hasHeadquarters",
+      "cnt": 1
+    },
+    {
+      "rel_type": "producedBy",
+      "cnt": 1
+    }
+  ],
+  "top_entities_by_degree": [
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 8
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 8
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 8
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 7
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 7
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 7
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+      "labels": [
+        "__KGBuilder__",
+        "Chunk"
+      ],
+      "degree": 7
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0",
+      "labels": [
+        "__KGBuilder__",
+        "Document"
+      ],
+      "degree": 5
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:6",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:8",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:7",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:15",
+      "labels": [
+        "__KGBuilder__",
+        "__Entity__",
+        "Company"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:18",
+      "labels": [
+        "__KGBuilder__",
+        "Document"
+      ],
+      "degree": 2
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:14",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:13",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:25",
+      "labels": [
+        "Claim"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:26",
+      "labels": [
+        "Claim"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:17",
+      "labels": [
+        "__KGBuilder__",
+        "Product",
+        "__Entity__"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:16",
+      "labels": [
+        "__KGBuilder__",
+        "__Entity__",
+        "Location"
+      ],
+      "degree": 1
+    },
+    {
+      "name": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:27",
+      "labels": [
+        "Claim"
+      ],
+      "degree": 1
+    }
+  ],
+  "sample_triples": [
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "relationship": "FROM_DOCUMENT",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "relationship": "NEXT_CHUNK",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "relationship": "HAS_CLAIM",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:25"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "relationship": "HAS_CLAIM",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:26"
+    },
+    {
+      "source": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+      "relationship": "HAS_CLAIM",
+      "target": "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:27"
+    }
+  ],
+  "sample_claims": [
+    {
+      "subject": "Honeywell Home T4 Pro Programmable Thermostat",
+      "predicate": "is a",
+      "object": "7-day programmable thermostat",
+      "evidence": "7-day programmable thermostat with four programmable time periods per day and separate weekday/weekend schedules."
+    },
+    {
+      "subject": "Honeywell Home T4 Pro Programmable Thermostat",
+      "predicate": "features",
+      "object": "adaptive intelligent recovery",
+      "evidence": "Features adaptive intelligent recovery that learns how long the HVAC system takes to reach a target temperature and turns on heating or cooling early so the home is comfortable at the scheduled time."
+    },
+    {
+      "subject": "Honeywell Home T3 Pro Smart Thermostat",
+      "predicate": "is designed for",
+      "object": "conventional and heat pump HVAC systems",
+      "evidence": "Programmable thermostat designed for conventional and heat pump HVAC systems."
+    },
+    {
+      "subject": "Honeywell RTH2300/RTH221 Series Programmable Thermostat",
+      "predicate": "is an",
+      "object": "entry-level 5-2 day programmable thermostat",
+      "evidence": "Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box."
+    },
+    {
+      "subject": "Honeywell RTH2300/RTH221 Series Programmable Thermostat",
+      "predicate": "has a",
+      "object": "one-year limited warranty",
+      "evidence": "One-year limited warranty against manufacturing defects, excluding the battery."
+    }
+  ]
+}

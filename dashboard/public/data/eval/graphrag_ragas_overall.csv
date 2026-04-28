@@ -1,0 +1,5 @@
+metric,mean,n
+faithfulness,0.2682567784812367,30
+answer_relevancy,0.9523770484988403,30
+llm_context_precision_with_reference,0.44999999996166656,30
+context_entity_recall,0.10663900901944805,30

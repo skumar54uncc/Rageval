@@ -1,0 +1,5 @@
+class,n,faithfulness,faithfulness__wins,faithfulness__losses,faithfulness__ties,answer_relevancy,answer_relevancy__wins,answer_relevancy__losses,answer_relevancy__ties,llm_context_precision_with_reference,llm_context_precision_with_reference__wins,llm_context_precision_with_reference__losses,llm_context_precision_with_reference__ties,context_entity_recall,context_entity_recall__wins,context_entity_recall__losses,context_entity_recall__ties
+global_specific,7,0.0,0,7,0,0.2857142857142857,2,0,5,0.0,0,6,1,0.0,0,7,0
+global_thematic,7,0.42857142857142855,3,4,0,0.5714285714285714,4,0,3,0.42857142857142855,3,2,2,0.5714285714285714,4,0,3
+local_global,8,0.25,2,3,3,0.375,3,0,5,0.625,5,0,3,0.25,2,3,3
+local_specific,8,0.0,0,5,3,0.25,2,0,6,0.0,0,5,1,0.125,1,2,5
