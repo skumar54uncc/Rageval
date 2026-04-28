@@ -200,11 +200,23 @@ def answer_one(vectorstore, llm, question: str) -> tuple[str, list[str], float, 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Baseline top-k vector RAG over Honeywell docs.")
     parser.add_argument(
+        "--queries",
+        type=Path,
+        default=QUERIES_FILE,
+        help=f"Queries JSON path (default: {QUERIES_FILE.relative_to(REPO_ROOT)}).",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=RESULTS_PATH,
+        help=f"Output results JSON path (default: {RESULTS_PATH.relative_to(REPO_ROOT)}).",
+    )
+    parser.add_argument(
         "--skip-if-exists",
         dest="skip_if_exists",
         action="store_true",
         default=True,
-        help="Skip the run if eval_outputs/baseline_rag_results.json already exists (default).",
+        help="Skip the run if --output already exists (default).",
     )
     parser.add_argument(
         "--no-skip-if-exists",
@@ -220,15 +232,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if args.skip_if_exists and RESULTS_PATH.exists():
-        print(f"[baseline] {RESULTS_PATH} already exists. Skipping (use --no-skip-if-exists to force).")
+    queries_path = args.queries
+    output_path = args.output
+
+    if args.skip_if_exists and output_path.exists():
+        print(f"[baseline] {output_path} already exists. Skipping (use --no-skip-if-exists to force).")
         return 0
 
-    if not QUERIES_FILE.exists():
-        print(f"ERROR: queries file not found: {QUERIES_FILE}")
+    if not queries_path.exists():
+        print(f"ERROR: queries file not found: {queries_path}")
         return 1
 
-    queries = json.loads(QUERIES_FILE.read_text(encoding="utf-8")).get("queries", [])
+    queries = json.loads(queries_path.read_text(encoding="utf-8")).get("queries", [])
     if not queries:
         print("ERROR: queries file has no 'queries' key.")
         return 1
@@ -288,12 +303,12 @@ def main(argv: list[str] | None = None) -> int:
 
         # Checkpoint every 5.
         if i % 5 == 0:
-            RESULTS_PATH.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+            output_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
             print(f"    [checkpoint saved: {i} queries done]\n")
 
         time.sleep(SLEEP_BETWEEN_QUERIES)
 
-    RESULTS_PATH.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    output_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 
     n_ok = sum(1 for r in results if not r["error"])
     n_err = len(results) - n_ok
@@ -303,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f" DONE in {elapsed/60:.1f} min")
     print(f"   Success: {n_ok}/{len(results)}")
     print(f"   Errors:  {n_err}/{len(results)}")
-    print(f"   Saved to: {RESULTS_PATH}")
+    print(f"   Saved to: {output_path}")
     print("=" * 72)
     return 0
 

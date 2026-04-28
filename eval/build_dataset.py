@@ -48,6 +48,13 @@ GROUND_TRUTH_PATH = REPO_ROOT / "honeywell_autoq_with_ground_truth.json"
 GRAPHRAG_RESULTS_PATH = REPO_ROOT / "graphrag_autoq_results.json"
 METADATA_CSV_PATH = EVAL_OUTPUTS_DIR / "graphrag_dataset_metadata.csv"
 
+# AutoQ-synthesized counterparts (produced by eval/auto_q.py +
+# eval/run_graphrag_on_queries.py). Same SingleTurnSample shape, so the
+# downstream Ragas pipeline does not need to special-case it.
+AUTOQ_GROUND_TRUTH_PATH = EVAL_OUTPUTS_DIR / "honeywell_autoq_synthesized.json"
+AUTOQ_GRAPHRAG_RESULTS_PATH = EVAL_OUTPUTS_DIR / "graphrag_autoq_synthesized_results.json"
+AUTOQ_METADATA_CSV_PATH = EVAL_OUTPUTS_DIR / "graphrag_autoq_dataset_metadata.csv"
+
 
 # ---------------------------------------------------------------------------
 # Loaders
@@ -188,22 +195,18 @@ def _normalize_contexts(raw_contexts: list) -> list[str]:
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
-def load_graphrag_dataset() -> Tuple[EvaluationDataset, pd.DataFrame]:
+def _load_paired_dataset(
+    gt_path: Path,
+    results_path: Path,
+    metadata_csv_path: Path,
+    label: str,
+) -> Tuple[EvaluationDataset, pd.DataFrame]:
     """
-    Load + join AutoQ ground truth with cached GraphRAG results, drop bad
-    rows, build a Ragas EvaluationDataset, and return it alongside a
-    metadata DataFrame.
-
-    Returns
-    -------
-    eval_dataset : ragas.EvaluationDataset
-        One SingleTurnSample per surviving question.
-    metadata_df : pandas.DataFrame
-        Columns: id, class, question, latency_seconds. Index aligned with
-        the order of samples in `eval_dataset`.
+    Internal: load + join `gt_path` with `results_path`, drop bad rows,
+    build a Ragas EvaluationDataset, and write a metadata CSV.
     """
-    gt = _load_ground_truth(GROUND_TRUTH_PATH)
-    results = _load_graphrag_results(GRAPHRAG_RESULTS_PATH)
+    gt = _load_ground_truth(gt_path)
+    results = _load_graphrag_results(results_path)
 
     samples: list[SingleTurnSample] = []
     metadata_rows: list[dict] = []
@@ -261,29 +264,56 @@ def load_graphrag_dataset() -> Tuple[EvaluationDataset, pd.DataFrame]:
             }
         )
 
-    print("[build_dataset] Drop report:")
+    print(f"[build_dataset:{label}] Drop report:")
     print(f"  - dropped (had error):           {dropped_error}")
     print(f"  - dropped (null/empty answer):   {dropped_no_answer}")
     print(f"  - dropped (no retrieved ctx):    {dropped_no_context}")
     print(f"  - dropped (no ground truth):     {dropped_no_ground_truth}")
     print(f"  - kept:                          {len(samples)}")
-    print(f"[build_dataset] Context normalization: "
-          f"raw items {raw_ctx_total} -> cleaned chunks {cleaned_ctx_total} "
-          f"(metadata-only blobs dropped, RetrieverResultItem texts unwrapped)")
+    print(
+        f"[build_dataset:{label}] Context normalization: "
+        f"raw items {raw_ctx_total} -> cleaned chunks {cleaned_ctx_total} "
+        f"(metadata-only blobs dropped, RetrieverResultItem texts unwrapped)"
+    )
 
     if not samples:
         raise RuntimeError(
-            "No usable samples after filtering. Check graphrag_autoq_results.json."
+            f"No usable samples after filtering ({label}). "
+            f"Inputs: gt={gt_path}, results={results_path}."
         )
 
     eval_dataset = EvaluationDataset(samples=samples)
     metadata_df = pd.DataFrame(metadata_rows)
 
     EVAL_OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
-    metadata_df.to_csv(METADATA_CSV_PATH, index=False, encoding="utf-8")
-    print(f"[build_dataset] Saved metadata: {METADATA_CSV_PATH}")
+    metadata_df.to_csv(metadata_csv_path, index=False, encoding="utf-8")
+    print(f"[build_dataset:{label}] Saved metadata: {metadata_csv_path}")
 
     return eval_dataset, metadata_df
+
+
+def load_graphrag_dataset() -> Tuple[EvaluationDataset, pd.DataFrame]:
+    """Hand-written 30-question AutoQ set (the original brief deliverable)."""
+    return _load_paired_dataset(
+        GROUND_TRUTH_PATH,
+        GRAPHRAG_RESULTS_PATH,
+        METADATA_CSV_PATH,
+        label="handwritten",
+    )
+
+
+def load_graphrag_autoq_dataset() -> Tuple[EvaluationDataset, pd.DataFrame]:
+    """
+    AutoQ-synthesized set produced by eval/auto_q.py +
+    eval/run_graphrag_on_queries.py. Same SingleTurnSample shape as
+    `load_graphrag_dataset`.
+    """
+    return _load_paired_dataset(
+        AUTOQ_GROUND_TRUTH_PATH,
+        AUTOQ_GRAPHRAG_RESULTS_PATH,
+        AUTOQ_METADATA_CSV_PATH,
+        label="autoq",
+    )
 
 
 def print_dataset_summary(eval_dataset: EvaluationDataset, metadata_df: pd.DataFrame) -> None:

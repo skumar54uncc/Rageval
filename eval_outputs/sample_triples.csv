@@ -1,6 +1,6 @@
 source,relationship,target
 4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1,FROM_DOCUMENT,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0
 4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1,NEXT_CHUNK,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2
-4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2,FROM_DOCUMENT,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0
-4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2,NEXT_CHUNK,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3
-4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3,FROM_DOCUMENT,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:0
+4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1,HAS_CLAIM,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:25
+4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1,HAS_CLAIM,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:26
+4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1,HAS_CLAIM,4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:27

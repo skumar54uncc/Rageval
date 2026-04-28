@@ -37,6 +37,14 @@ OUT_WIN_BY_CLASS = EVAL_OUTPUTS_DIR / "win_rate_by_class.csv"
 OUT_WIN_OVERALL = EVAL_OUTPUTS_DIR / "win_rate_overall.csv"
 OUT_JOINT_FAILURES = EVAL_OUTPUTS_DIR / "joint_failures.csv"
 
+# AutoQ-side comparison artifacts.
+AUTOQ_GRAPHRAG_PERQ = EVAL_OUTPUTS_DIR / "graphrag_autoq_ragas_per_question.csv"
+AUTOQ_BASELINE_PERQ = EVAL_OUTPUTS_DIR / "baseline_autoq_ragas_per_question.csv"
+AUTOQ_OUT_PERQ = EVAL_OUTPUTS_DIR / "graphrag_vs_baseline_autoq_perq.csv"
+AUTOQ_OUT_WIN_BY_CLASS = EVAL_OUTPUTS_DIR / "win_rate_by_class_autoq.csv"
+AUTOQ_OUT_WIN_OVERALL = EVAL_OUTPUTS_DIR / "win_rate_overall_autoq.csv"
+AUTOQ_OUT_JOINT_FAILURES = EVAL_OUTPUTS_DIR / "joint_failures_autoq.csv"
+
 WIN_THRESHOLD = 0.05
 FAILURE_THRESHOLD = 0.5
 
@@ -58,19 +66,28 @@ def _classify(delta: float) -> str:
     return "tie"
 
 
-def main() -> int:
-    if not GRAPHRAG_PERQ.exists():
-        print(f"ERROR: {GRAPHRAG_PERQ} not found. Run run_ragas_metrics.py first.")
+def run_compare(
+    *,
+    graphrag_perq: Path,
+    baseline_perq: Path,
+    out_perq: Path,
+    out_win_by_class: Path,
+    out_win_overall: Path,
+    out_joint_failures: Path,
+    label: str,
+) -> int:
+    if not graphrag_perq.exists():
+        print(f"ERROR: {graphrag_perq} not found.")
         return 1
-    if not BASELINE_PERQ.exists():
-        print(f"ERROR: {BASELINE_PERQ} not found. Run run_ragas_on_baseline.py first.")
+    if not baseline_perq.exists():
+        print(f"ERROR: {baseline_perq} not found.")
         return 1
 
-    g = pd.read_csv(GRAPHRAG_PERQ)
-    b = pd.read_csv(BASELINE_PERQ)
+    g = pd.read_csv(graphrag_perq)
+    b = pd.read_csv(baseline_perq)
 
     print("=" * 72)
-    print(" GraphRAG vs Baseline — win rate by AutoQ class")
+    print(f" GraphRAG vs Baseline — win rate by AutoQ class ({label})")
     print("=" * 72)
     print(f"  GraphRAG rows: {len(g)}")
     print(f"  Baseline rows: {len(b)}")
@@ -89,7 +106,6 @@ def main() -> int:
     merged = g_small.merge(b_small, on="id", how="inner")
     print(f"  Joined rows:   {len(merged)}")
 
-    # Compute deltas + outcomes per metric.
     for m in METRICS:
         gcol = f"graphrag_{m}"
         bcol = f"baseline_{m}"
@@ -97,10 +113,9 @@ def main() -> int:
             merged[f"delta_{m}"] = merged[gcol] - merged[bcol]
             merged[f"outcome_{m}"] = merged[f"delta_{m}"].apply(_classify)
 
-    merged.to_csv(OUT_PERQ, index=False, encoding="utf-8")
-    print(f"  Saved per-question deltas: {OUT_PERQ}")
+    merged.to_csv(out_perq, index=False, encoding="utf-8")
+    print(f"  Saved per-question deltas: {out_perq}")
 
-    # ---- per-class win rates ----
     win_rate_by_class_rows: list[dict] = []
     for cls, sub in merged.groupby("class", dropna=False):
         row: dict = {"class": cls, "n": len(sub)}
@@ -121,10 +136,9 @@ def main() -> int:
         win_rate_by_class_rows.append(row)
 
     win_rate_by_class = pd.DataFrame(win_rate_by_class_rows).sort_values("class")
-    win_rate_by_class.to_csv(OUT_WIN_BY_CLASS, index=False, encoding="utf-8")
-    print(f"  Saved win rate by class:   {OUT_WIN_BY_CLASS}")
+    win_rate_by_class.to_csv(out_win_by_class, index=False, encoding="utf-8")
+    print(f"  Saved win rate by class:   {out_win_by_class}")
 
-    # ---- overall win rate ----
     overall_rows: list[dict] = []
     for m in METRICS:
         outcome_col = f"outcome_{m}"
@@ -150,10 +164,9 @@ def main() -> int:
             }
         )
     overall_df = pd.DataFrame(overall_rows)
-    overall_df.to_csv(OUT_WIN_OVERALL, index=False, encoding="utf-8")
-    print(f"  Saved overall win rate:    {OUT_WIN_OVERALL}")
+    overall_df.to_csv(out_win_overall, index=False, encoding="utf-8")
+    print(f"  Saved overall win rate:    {out_win_overall}")
 
-    # ---- joint failures: BOTH systems below 0.5 on faithfulness OR answer_relevancy ----
     failure_mask = pd.Series(False, index=merged.index)
     for m in ("faithfulness", "answer_relevancy"):
         gcol = f"graphrag_{m}"
@@ -163,12 +176,11 @@ def main() -> int:
                 (merged[gcol] < FAILURE_THRESHOLD) & (merged[bcol] < FAILURE_THRESHOLD)
             )
     joint_failures = merged[failure_mask].copy()
-    joint_failures.to_csv(OUT_JOINT_FAILURES, index=False, encoding="utf-8")
-    print(f"  Saved joint failures:      {OUT_JOINT_FAILURES}")
+    joint_failures.to_csv(out_joint_failures, index=False, encoding="utf-8")
+    print(f"  Saved joint failures:      {out_joint_failures}")
 
-    # ---- print summary ----
     print()
-    print("Joint failures (both systems < 0.5 on faithfulness OR answer_relevancy):")
+    print(f"Joint failures ({label}, both systems < 0.5 on faithfulness OR answer_relevancy):")
     if joint_failures.empty:
         print(f"  (none)  total joint failures: 0")
     else:
@@ -178,7 +190,7 @@ def main() -> int:
         print(f"  TOTAL                {len(joint_failures)}")
 
     print()
-    print("GraphRAG win rate, by AutoQ class:")
+    print(f"GraphRAG win rate, by AutoQ class ({label}):")
     if win_rate_by_class.empty:
         print("  (no rows)")
     else:
@@ -187,7 +199,7 @@ def main() -> int:
             print(win_rate_by_class[display_cols].to_string(index=False))
 
     print()
-    print("Overall comparison:")
+    print(f"Overall comparison ({label}):")
     if overall_df.empty:
         print("  (no rows)")
     else:
@@ -196,6 +208,32 @@ def main() -> int:
 
     print("=" * 72)
     return 0
+
+
+def main() -> int:
+    """Hand-written set comparison."""
+    return run_compare(
+        graphrag_perq=GRAPHRAG_PERQ,
+        baseline_perq=BASELINE_PERQ,
+        out_perq=OUT_PERQ,
+        out_win_by_class=OUT_WIN_BY_CLASS,
+        out_win_overall=OUT_WIN_OVERALL,
+        out_joint_failures=OUT_JOINT_FAILURES,
+        label="handwritten",
+    )
+
+
+def main_autoq() -> int:
+    """AutoQ set comparison."""
+    return run_compare(
+        graphrag_perq=AUTOQ_GRAPHRAG_PERQ,
+        baseline_perq=AUTOQ_BASELINE_PERQ,
+        out_perq=AUTOQ_OUT_PERQ,
+        out_win_by_class=AUTOQ_OUT_WIN_BY_CLASS,
+        out_win_overall=AUTOQ_OUT_WIN_OVERALL,
+        out_joint_failures=AUTOQ_OUT_JOINT_FAILURES,
+        label="autoq",
+    )
 
 
 if __name__ == "__main__":

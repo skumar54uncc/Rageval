@@ -42,6 +42,7 @@ DOMAIN = "honeywell_products"
 SUMMARY_JSON = EVAL_OUTPUTS_DIR / "graph_extraction_summary.json"
 ENTITY_COUNTS_CSV = EVAL_OUTPUTS_DIR / "graph_entity_counts.csv"
 SAMPLE_TRIPLES_CSV = EVAL_OUTPUTS_DIR / "sample_triples.csv"
+SAMPLE_CLAIMS_CSV = EVAL_OUTPUTS_DIR / "sample_claims.csv"
 
 
 def _print_neo4j_error(detail: str) -> None:
@@ -176,6 +177,25 @@ def main() -> int:
             total_entity_nodes = (
                 total_entity_nodes_rec["cnt"] if total_entity_nodes_rec else 0
             )
+
+            # ---- claims (light pass written by eval/extract_claims.py) ------
+            claim_count_rec = session.run(
+                "MATCH (cl:Claim {domain: $domain}) RETURN count(cl) AS cnt",
+                domain=DOMAIN,
+            ).single()
+            claim_count = claim_count_rec["cnt"] if claim_count_rec else 0
+
+            sample_claim_rows = session.run(
+                """
+                MATCH (c:Chunk)-[:HAS_CLAIM]->(cl:Claim {domain: $domain})
+                RETURN cl.subject   AS subject,
+                       cl.predicate AS predicate,
+                       cl.object    AS object,
+                       cl.evidence  AS evidence
+                LIMIT 5
+                """,
+                domain=DOMAIN,
+            ).data()
     except Exception as e:
         _print_neo4j_error(f"Cypher query failed: {e}")
         try:
@@ -192,10 +212,12 @@ def main() -> int:
     summary["total_entity_nodes"] = total_entity_nodes
     summary["total_chunks"] = chunk_count
     summary["total_from_chunk_edges"] = from_chunk_count
+    summary["total_claims"] = claim_count
     summary["entity_labels"] = entity_label_rows
     summary["relationship_types"] = rel_rows
     summary["top_entities_by_degree"] = top_entities_rows
     summary["sample_triples"] = sample_triple_rows
+    summary["sample_claims"] = sample_claim_rows
 
     SUMMARY_JSON.write_text(
         json.dumps(summary, indent=2, ensure_ascii=False),
@@ -204,6 +226,7 @@ def main() -> int:
 
     pd.DataFrame(entity_label_rows).to_csv(ENTITY_COUNTS_CSV, index=False, encoding="utf-8")
     pd.DataFrame(sample_triple_rows).to_csv(SAMPLE_TRIPLES_CSV, index=False, encoding="utf-8")
+    pd.DataFrame(sample_claim_rows).to_csv(SAMPLE_CLAIMS_CSV, index=False, encoding="utf-8")
 
     print("=" * 72)
     print(" Graph extraction audit — domain:", DOMAIN)
@@ -211,6 +234,7 @@ def main() -> int:
     print(f"Total entity nodes (domain={DOMAIN}): {total_entity_nodes}")
     print(f"Total Chunk nodes (text units):       {chunk_count}")
     print(f"Total FROM_CHUNK edges (entity->chunk): {from_chunk_count}")
+    print(f"Total Claim nodes (light pass):        {claim_count}")
 
     _print_table(
         "Entity counts by label:",
@@ -239,11 +263,26 @@ def main() -> int:
         [[r["source"], r["relationship"], r["target"]] for r in sample_triple_rows],
     )
 
+    _print_table(
+        "Sample claims (5):",
+        ["subject", "predicate", "object", "evidence"],
+        [
+            [
+                r["subject"],
+                r["predicate"],
+                r["object"],
+                (r["evidence"] or "")[:60] + ("..." if len(r["evidence"] or "") > 60 else ""),
+            ]
+            for r in sample_claim_rows
+        ],
+    )
+
     print()
     print("Saved:")
     print(f"  - {SUMMARY_JSON}")
     print(f"  - {ENTITY_COUNTS_CSV}")
     print(f"  - {SAMPLE_TRIPLES_CSV}")
+    print(f"  - {SAMPLE_CLAIMS_CSV}")
     print("=" * 72)
     return 0
 

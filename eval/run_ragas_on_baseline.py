@@ -47,23 +47,34 @@ PER_QUESTION_CSV = EVAL_OUTPUTS_DIR / "baseline_ragas_per_question.csv"
 BY_CLASS_CSV = EVAL_OUTPUTS_DIR / "baseline_ragas_by_class.csv"
 OVERALL_CSV = EVAL_OUTPUTS_DIR / "baseline_ragas_overall.csv"
 
+# AutoQ-side baseline paths (created by `main_autoq`).
+AUTOQ_GROUND_TRUTH_PATH = EVAL_OUTPUTS_DIR / "honeywell_autoq_synthesized.json"
+AUTOQ_BASELINE_RESULTS_PATH = EVAL_OUTPUTS_DIR / "baseline_autoq_rag_results.json"
+AUTOQ_PER_QUESTION_CSV = EVAL_OUTPUTS_DIR / "baseline_autoq_ragas_per_question.csv"
+AUTOQ_BY_CLASS_CSV = EVAL_OUTPUTS_DIR / "baseline_autoq_ragas_by_class.csv"
+AUTOQ_OVERALL_CSV = EVAL_OUTPUTS_DIR / "baseline_autoq_ragas_overall.csv"
 
-def _load_baseline_dataset():
-    """Load baseline_rag_results.json + ground truth, filter, build EvaluationDataset."""
+
+def _load_baseline_dataset(
+    gt_path: Path = GROUND_TRUTH_PATH,
+    results_path: Path = BASELINE_RESULTS_PATH,
+    label: str = "handwritten",
+):
+    """Load baseline results + ground truth, filter, build EvaluationDataset."""
     from ragas import EvaluationDataset, SingleTurnSample
 
-    if not BASELINE_RESULTS_PATH.exists():
+    if not results_path.exists():
         raise FileNotFoundError(
-            f"{BASELINE_RESULTS_PATH} not found. "
-            "Run `python eval/baseline_vector_rag.py` first."
+            f"{results_path} not found. "
+            f"Run `python eval/baseline_vector_rag.py` first."
         )
-    if not GROUND_TRUTH_PATH.exists():
-        raise FileNotFoundError(f"{GROUND_TRUTH_PATH} not found.")
+    if not gt_path.exists():
+        raise FileNotFoundError(f"{gt_path} not found.")
 
-    raw_gt = json.loads(GROUND_TRUTH_PATH.read_text(encoding="utf-8"))
+    raw_gt = json.loads(gt_path.read_text(encoding="utf-8"))
     gt = {q["id"]: q for q in raw_gt.get("queries", [])}
 
-    raw = json.loads(BASELINE_RESULTS_PATH.read_text(encoding="utf-8"))
+    raw = json.loads(results_path.read_text(encoding="utf-8"))
 
     samples: list[SingleTurnSample] = []
     metadata_rows: list[dict] = []
@@ -112,7 +123,7 @@ def _load_baseline_dataset():
             }
         )
 
-    print("[run_ragas_on_baseline] Drop report:")
+    print(f"[run_ragas_on_baseline:{label}] Drop report:")
     print(f"  - dropped (had error):           {dropped_error}")
     print(f"  - dropped (null/empty answer):   {dropped_no_answer}")
     print(f"  - dropped (no retrieved ctx):    {dropped_no_context}")
@@ -120,18 +131,26 @@ def _load_baseline_dataset():
     print(f"  - kept:                          {len(samples)}")
 
     if not samples:
-        raise RuntimeError("No usable baseline samples after filtering.")
+        raise RuntimeError(f"No usable baseline samples after filtering ({label}).")
 
     return EvaluationDataset(samples=samples), pd.DataFrame(metadata_rows)
 
 
-def main() -> int:
+def run_baseline_eval(
+    *,
+    gt_path: Path,
+    results_path: Path,
+    per_question_csv: Path,
+    by_class_csv: Path,
+    overall_csv: Path,
+    label: str,
+) -> int:
     print("=" * 72)
-    print(" Ragas evaluation — Baseline vector RAG (Honeywell AutoQ)")
+    print(f" Ragas evaluation — Baseline vector RAG ({label})")
     print("=" * 72)
 
-    eval_dataset, metadata_df = _load_baseline_dataset()
-    print(f"[run_ragas_on_baseline] Evaluating {len(eval_dataset)} samples...")
+    eval_dataset, metadata_df = _load_baseline_dataset(gt_path, results_path, label=label)
+    print(f"[run_ragas_on_baseline:{label}] Evaluating {len(eval_dataset)} samples...")
 
     try:
         evaluator_llm, evaluator_embeddings = _build_evaluator_llm_and_embeddings()
@@ -141,9 +160,9 @@ def main() -> int:
     metrics = _build_metrics()
 
     cfg = describe()
-    print("[run_ragas_on_baseline] Metrics: " + ", ".join(type(m).__name__ for m in metrics))
+    print(f"[run_ragas_on_baseline:{label}] Metrics: " + ", ".join(type(m).__name__ for m in metrics))
     print(
-        f"[run_ragas_on_baseline] Judge LLM: {cfg['llm_provider']}:{cfg['chat_model']}  "
+        f"[run_ragas_on_baseline:{label}] Judge LLM: {cfg['llm_provider']}:{cfg['chat_model']}  "
         f"|  Embeddings: {cfg['embeddings_provider']}:{cfg['embedding_model']}"
     )
 
@@ -167,10 +186,10 @@ def main() -> int:
             }
         )
         merged = _join_with_metadata(per_q_df, metadata_df)
-        merged.to_csv(PER_QUESTION_CSV, index=False, encoding="utf-8")
+        merged.to_csv(per_question_csv, index=False, encoding="utf-8")
         return 1
     elapsed = time.time() - t0
-    print(f"[run_ragas_on_baseline] evaluate() finished in {elapsed:.1f}s")
+    print(f"[run_ragas_on_baseline:{label}] evaluate() finished in {elapsed:.1f}s")
 
     try:
         per_q_df = result.to_pandas()
@@ -179,17 +198,17 @@ def main() -> int:
         return 1
 
     merged = _join_with_metadata(per_q_df, metadata_df)
-    merged.to_csv(PER_QUESTION_CSV, index=False, encoding="utf-8")
-    print(f"[run_ragas_on_baseline] Saved per-question scores: {PER_QUESTION_CSV}")
+    merged.to_csv(per_question_csv, index=False, encoding="utf-8")
+    print(f"[run_ragas_on_baseline:{label}] Saved per-question scores: {per_question_csv}")
 
     by_class_df, overall_df = _summarize(merged)
-    by_class_df.to_csv(BY_CLASS_CSV, index=False, encoding="utf-8")
-    overall_df.to_csv(OVERALL_CSV, index=False, encoding="utf-8")
-    print(f"[run_ragas_on_baseline] Saved per-class summary:  {BY_CLASS_CSV}")
-    print(f"[run_ragas_on_baseline] Saved overall summary:    {OVERALL_CSV}")
+    by_class_df.to_csv(by_class_csv, index=False, encoding="utf-8")
+    overall_df.to_csv(overall_csv, index=False, encoding="utf-8")
+    print(f"[run_ragas_on_baseline:{label}] Saved per-class summary:  {by_class_csv}")
+    print(f"[run_ragas_on_baseline:{label}] Saved overall summary:    {overall_csv}")
 
     print()
-    print("Per-class mean scores (Baseline):")
+    print(f"Per-class mean scores (Baseline, {label}):")
     if by_class_df.empty:
         print("  (no metric columns produced)")
     else:
@@ -197,7 +216,7 @@ def main() -> int:
             print(by_class_df.to_string(index=False))
 
     print()
-    print("Overall mean scores (Baseline):")
+    print(f"Overall mean scores (Baseline, {label}):")
     if overall_df.empty:
         print("  (no metric columns produced)")
     else:
@@ -206,6 +225,30 @@ def main() -> int:
 
     print("=" * 72)
     return 0
+
+
+def main() -> int:
+    """Hand-written 30-question baseline eval."""
+    return run_baseline_eval(
+        gt_path=GROUND_TRUTH_PATH,
+        results_path=BASELINE_RESULTS_PATH,
+        per_question_csv=PER_QUESTION_CSV,
+        by_class_csv=BY_CLASS_CSV,
+        overall_csv=OVERALL_CSV,
+        label="handwritten",
+    )
+
+
+def main_autoq() -> int:
+    """AutoQ-synthesized 30-question baseline eval."""
+    return run_baseline_eval(
+        gt_path=AUTOQ_GROUND_TRUTH_PATH,
+        results_path=AUTOQ_BASELINE_RESULTS_PATH,
+        per_question_csv=AUTOQ_PER_QUESTION_CSV,
+        by_class_csv=AUTOQ_BY_CLASS_CSV,
+        overall_csv=AUTOQ_OVERALL_CSV,
+        label="autoq",
+    )
 
 
 if __name__ == "__main__":

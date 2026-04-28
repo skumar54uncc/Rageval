@@ -1,0 +1,31 @@
+id,class,question,latency_seconds
+AQ01,local_specific,What is the weight of the Honeywell Xenon 1902 Cordless Area-Imaging Scanner?,4.88
+AQ02,local_specific,What is the temperature range for cooling for the Honeywell Home T4 Pro Programmable Thermostat?,3.02
+AQ03,local_specific,What is the power requirement for the Honeywell Wi-Fi 7-Day Programmable Thermostat?,3.1
+AQ04,local_specific,What is the price of CodeMaster Pro 2024?,2.74
+AQ05,local_specific,What is the power requirement for the Honeywell Home T4 Pro Programmable Thermostat?,3.22
+AQ06,local_specific,What is the weight of the Honeywell XNX Universal Transmitter?,3.31
+AQ07,local_specific,How much SSD storage is included?,3.95
+AQ08,local_specific,What is the temperature range for cooling in the Honeywell Home T4 Pro Programmable Thermostat?,4.02
+AQ09,local_global,Which Honeywell thermostats are programmable and what power sources do they use?,5.75
+AQ10,local_global,What are the key features of CodeMaster Pro 2024 and DataVault Enterprise?,4.75
+AQ11,local_global,Which Honeywell products are compatible with 24 VAC power supply?,5.88
+AQ12,local_global,What are the power requirements for the Honeywell XNX Universal Transmitter and how do they compare to the CodeMaster Pro 2024 IDE?,4.15
+AQ13,local_global,What are the key features of the Honeywell XNX transmitter and the Honeywell VISTA-20P security system?,7.68
+AQ14,local_global,What are the power requirements for the Honeywell XNX Universal Transmitter and the Honeywell VISTA-20P Security System Control Panel?,4.78
+AQ15,local_global,What are the key features of the productivity software and cloud services offered by TechStore?,7.29
+AQ16,local_global,What are the power requirements for the Honeywell XNX Universal Transmitter and what type of power supply is included with the TechStore service?,5.4
+AQ17,global_specific,Compare the system compatibility across Honeywell's thermostats.,6.53
+AQ18,global_specific,Compare the user interface features across Honeywell's thermostats.,13.1
+AQ19,global_specific,Compare the key features of Honeywell's thermostats.,13.37
+AQ20,global_specific,Compare the system compatibility and power requirements across Honeywell's programmable thermostats.,10.38
+AQ21,global_specific,Compare the features of Honeywell's programmable thermostats.,14.07
+AQ22,global_specific,Compare the power requirements across Honeywell's thermostats.,7.95
+AQ23,global_specific,Compare the system modes available across Honeywell's programmable thermostats.,10.68
+AQ24,global_thematic,What patterns do you see in how Honeywell approaches product safety across its various product categories?,7.75
+AQ25,global_thematic,What recurring engineering philosophies appear across the Honeywell product catalog?,6.9
+AQ26,global_thematic,What recurring engineering philosophies appear across the Honeywell and TechStore product catalogs?,9.41
+AQ27,global_thematic,What recurring engineering philosophies appear across the TechStore and Honeywell product catalogs?,8.23
+AQ28,global_thematic,What patterns do you see in how Honeywell approaches product compatibility and user installation across its product catalog?,9.59
+AQ29,global_thematic,What patterns do you see in how Honeywell approaches product design and functionality across its various product categories?,10.04
+AQ30,global_thematic,What recurring engineering philosophies appear across the catalog?,7.52

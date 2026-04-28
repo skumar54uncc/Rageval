@@ -1,0 +1,349 @@
+{
+  "dataset": "honeywell_products",
+  "synthesizer": "AutoQ (eval/auto_q.py, model=gpt-4o-mini)",
+  "total_queries": 30,
+  "source_document": "data/honeywell_products.txt + data/product_catalog.txt (via Aura chunks)",
+  "ground_truth_methodology": "Synthesized via gpt-4o-mini given the source chunk(s) for each query class. Class definitions follow Microsoft BenchmarkQED's AutoQ taxonomy.",
+  "query_classes": {
+    "local_specific": "Fact lookup within a single product/entity",
+    "local_global": "A specific fact that spans multiple products",
+    "global_specific": "Synthesis across a category or subset",
+    "global_thematic": "Patterns or themes across the entire corpus"
+  },
+  "queries": [
+    {
+      "id": "AQ01",
+      "class": "local_specific",
+      "question": "What is the weight of the Honeywell Xenon 1902 Cordless Area-Imaging Scanner?",
+      "ground_truth": "Weight: 214 g",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4"
+      ]
+    },
+    {
+      "id": "AQ02",
+      "class": "local_specific",
+      "question": "What is the temperature range for cooling for the Honeywell Home T4 Pro Programmable Thermostat?",
+      "ground_truth": "50 F to 99 F (10 C to 37 C)",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1"
+      ]
+    },
+    {
+      "id": "AQ03",
+      "class": "local_specific",
+      "question": "What is the power requirement for the Honeywell Wi-Fi 7-Day Programmable Thermostat?",
+      "ground_truth": "Requires a C (common) wire to supply 24 VAC power to the thermostat.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2"
+      ]
+    },
+    {
+      "id": "AQ04",
+      "class": "local_specific",
+      "question": "What is the price of CodeMaster Pro 2024?",
+      "ground_truth": "$99.99 per year",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19"
+      ]
+    },
+    {
+      "id": "AQ05",
+      "class": "local_specific",
+      "question": "What is the power requirement for the Honeywell Home T4 Pro Programmable Thermostat?",
+      "ground_truth": "Two AA alkaline batteries (recommended); low-battery icon appears approximately two months before replacement is required. When battery power is critically low, only the BATT indicator, alert icon, and battery icon remain visible.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1"
+      ]
+    },
+    {
+      "id": "AQ06",
+      "class": "local_specific",
+      "question": "What is the weight of the Honeywell XNX Universal Transmitter?",
+      "ground_truth": "2.8 kg (LM25 aluminum alloy)",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3"
+      ]
+    },
+    {
+      "id": "AQ07",
+      "class": "local_specific",
+      "question": "How much SSD storage is included?",
+      "ground_truth": "500 GB SSD storage",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20"
+      ]
+    },
+    {
+      "id": "AQ08",
+      "class": "local_specific",
+      "question": "What is the temperature range for cooling in the Honeywell Home T4 Pro Programmable Thermostat?",
+      "ground_truth": "50 F to 99 F (10 C to 37 C)",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1"
+      ]
+    },
+    {
+      "id": "AQ09",
+      "class": "local_global",
+      "question": "Which Honeywell thermostats are programmable and what power sources do they use?",
+      "ground_truth": "The Honeywell Home T4 Pro Programmable Thermostat (HW-TH-T4PRO) is a 7-day programmable thermostat that uses two AA alkaline batteries. The Honeywell Home T3 Pro Smart Thermostat (HW-TH-T3PRO) is also programmable and comes with two AA batteries included. The Honeywell RTH2300/RTH221 Series Programmable Thermostat (HW-TH-RTH2300) is an entry-level 5-2 day programmable thermostat that operates on two AA batteries.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19"
+      ]
+    },
+    {
+      "id": "AQ10",
+      "class": "local_global",
+      "question": "What are the key features of CodeMaster Pro 2024 and DataVault Enterprise?",
+      "ground_truth": "CodeMaster Pro 2024 features include AI-powered code completion, cross-platform debugging tools, version control integration (Git, SVN), a plugin ecosystem with 500+ community extensions, and 24/7 technical support. DataVault Enterprise offers real-time continuous backup, ransomware protection, automated disaster recovery, compliance with HIPAA, GDPR, SOC 2, and unlimited user access.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3"
+      ]
+    },
+    {
+      "id": "AQ11",
+      "class": "local_global",
+      "question": "Which Honeywell products are compatible with 24 VAC power supply?",
+      "ground_truth": "The Honeywell XNX Universal Transmitter (HW-GD-XNX) requires 24 VAC on terminal 1, while the Honeywell Home T4 Pro Programmable Thermostat (HW-TH-T4PRO) is compatible with 24 volt heating and cooling systems only. The Honeywell Home T3 Pro Smart Thermostat (HW-TH-T3PRO) and Honeywell RTH2300/RTH221 Series Programmable Thermostat (HW-TH-RTH2300) also operate on 24 volt systems.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1"
+      ]
+    },
+    {
+      "id": "AQ12",
+      "class": "local_global",
+      "question": "What are the power requirements for the Honeywell XNX Universal Transmitter and how do they compare to the CodeMaster Pro 2024 IDE?",
+      "ground_truth": "The Honeywell XNX Universal Transmitter requires 24 VAC on terminal 1, while the CodeMaster Pro 2024 IDE does not have specific power requirements as it is software that runs on devices with system requirements of Windows 10+, macOS 10.14+, or Linux (Ubuntu 18.04+).",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19"
+      ]
+    },
+    {
+      "id": "AQ13",
+      "class": "local_global",
+      "question": "What are the key features of the Honeywell XNX transmitter and the Honeywell VISTA-20P security system?",
+      "ground_truth": "The Honeywell XNX transmitter features include optional output modules (Relay, Modbus, Foundation Fieldbus), five cable entries, a 2.5 inch high-resolution LCD display, a non-intrusive user interface, and a remote sensor option. The Honeywell VISTA-20P security system is a control panel for commercial and residential use that requires precise programming, with documentation provided in a comprehensive programming guide.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5"
+      ]
+    },
+    {
+      "id": "AQ14",
+      "class": "local_global",
+      "question": "What are the power requirements for the Honeywell XNX Universal Transmitter and the Honeywell VISTA-20P Security System Control Panel?",
+      "ground_truth": "The Honeywell XNX Universal Transmitter requires a power supply of 24 VDC nominal. The Honeywell VISTA-20P Security System Control Panel requires precise programming for optimal performance, but specific power requirements are not detailed in the provided documents.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3"
+      ]
+    },
+    {
+      "id": "AQ15",
+      "class": "local_global",
+      "question": "What are the key features of the productivity software and cloud services offered by TechStore?",
+      "ground_truth": "The key features of the productivity software include: CodeMaster Pro 2024 with AI-powered code completion, cross-platform debugging tools, version control integration, and a plugin ecosystem. The cloud services include CloudHost Business Plan with automatic load balancing, auto-scaling, managed databases, CDN, DDoS protection, and 99.99% uptime SLA.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19"
+      ]
+    },
+    {
+      "id": "AQ16",
+      "class": "local_global",
+      "question": "What are the power requirements for the Honeywell XNX Universal Transmitter and what type of power supply is included with the TechStore service?",
+      "ground_truth": "The Honeywell XNX Universal Transmitter requires a nominal power supply of 24 VDC. The TechStore service includes a power supply of 24 VAC on terminal 1, with a factory-installed jumper between pins 1 and 2 supplying 24 VAC to relays.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3"
+      ]
+    },
+    {
+      "id": "AQ17",
+      "class": "global_specific",
+      "question": "Compare the system compatibility across Honeywell's thermostats.",
+      "ground_truth": "The Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF) is compatible with 24 VAC systems only and requires a C wire for power. The Honeywell BACnet Fixed Function Thermostat (TB3026B) operates as a BACnet controller and is designed for integration with building automation systems. The Honeywell Home T4 Pro Programmable Thermostat (TH4110U2005) is compatible with 24 volt heating and cooling systems only. The Honeywell Home T3 Pro Smart Thermostat is also compatible with conventional and heat pump HVAC systems. The Honeywell RTH2300/RTH221 Series Programmable Thermostat is an entry-level thermostat compatible with 24 volt systems.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19"
+      ]
+    },
+    {
+      "id": "AQ18",
+      "class": "global_specific",
+      "question": "Compare the user interface features across Honeywell's thermostats.",
+      "ground_truth": "The Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF) features remote access through the Honeywell Home app via a Comfort account, requiring a setup process that includes connecting to a home Wi-Fi network and registering online. It also has a safety notice regarding its lithium battery. In contrast, the Honeywell BACnet Fixed Function Thermostat (TB3026B) operates as a communicating intelligent sensor-controller with built-in temperature and humidity sensors, and it integrates with building automation systems over a BACnet MS/TP LAN. While the RTH6500WF focuses on user-friendly remote programming, the TB3026B emphasizes integration with commercial building systems.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2"
+      ]
+    },
+    {
+      "id": "AQ19",
+      "class": "global_specific",
+      "question": "Compare the key features of Honeywell's thermostats.",
+      "ground_truth": "The Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF) features remote access through the Honeywell Home app, energy-saving programs, and requires a C wire for power. It operates in Heat, Cool, Off, and EM HEAT modes. The Honeywell BACnet Fixed Function Thermostat (TB3026B) is a configurable commercial thermostat with 19 pre-loaded applications, built-in temperature and humidity sensors, and operates as a BACnet controller over MS/TP LAN. It supports various transmission speeds and has a maximum segment length of 4000 ft.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4"
+      ]
+    },
+    {
+      "id": "AQ20",
+      "class": "global_specific",
+      "question": "Compare the system compatibility and power requirements across Honeywell's programmable thermostats.",
+      "ground_truth": "Honeywell's programmable thermostats have varying system compatibility and power requirements: The Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF) requires a C wire for 24 VAC systems and is not compatible with 120/240 volt systems. The Honeywell Home T4 Pro Programmable Thermostat (TH4110U2005) is also compatible only with 24 volt heating and cooling systems and uses two AA alkaline batteries. The Honeywell Home T3 Pro Smart Thermostat is designed for conventional and heat pump HVAC systems and is powered by two AA batteries. Lastly, the Honeywell RTH2300/RTH221 Series Programmable Thermostat is an entry-level model that operates on 24 volt systems and is pre-programmed for easy setup.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1"
+      ]
+    },
+    {
+      "id": "AQ21",
+      "class": "global_specific",
+      "question": "Compare the features of Honeywell's programmable thermostats.",
+      "ground_truth": "Honeywell offers several programmable thermostats: The T4 Pro (HW-TH-T4PRO) features a 7-day programmable schedule with four time periods per day, adaptive intelligent recovery, and compressor protection. It is compatible with 24 volt heating and cooling systems and has a temperature range of 40 F to 90 F for heating and 50 F to 99 F for cooling. The T3 Pro (HW-TH-T3PRO) is designed for conventional and heat pump systems, providing scheduling and a backlit display with a simpler three-button control. The RTH2300/RTH221 (HW-TH-RTH2300) is an entry-level 5-2 day programmable thermostat that is pre-programmed for ease of use, requiring only time and day settings. It features a backlight that stays lit for 12 seconds and has compressor protection as well.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5"
+      ]
+    },
+    {
+      "id": "AQ22",
+      "class": "global_specific",
+      "question": "Compare the power requirements across Honeywell's thermostats.",
+      "ground_truth": "The Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF) requires a C (common) wire to supply 24 VAC power to the thermostat, and it will not work on 120/240 volt systems. The Honeywell BACnet Fixed Function Thermostat (TB3026B) also operates on 24 VAC, specifically requiring power on terminal 1, and has a factory-installed jumper to supply 24 VAC to relays. Both thermostats are designed to function with 24 VAC systems.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3"
+      ]
+    },
+    {
+      "id": "AQ23",
+      "class": "global_specific",
+      "question": "Compare the system modes available across Honeywell's programmable thermostats.",
+      "ground_truth": "The Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF) offers system modes of Heat, Cool, Off, and EM HEAT. The Honeywell Home T4 Pro Programmable Thermostat (TH4110U2005) includes Heat, Cool, Off, and Emergency Heat. The Honeywell Home T3 Pro Smart Thermostat provides scheduling and can operate in Heat and Cool modes. The Honeywell RTH2300/RTH221 Series Programmable Thermostat features a simple programmable setup with Heat and Cool modes as well.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20"
+      ]
+    },
+    {
+      "id": "AQ24",
+      "class": "global_thematic",
+      "question": "What patterns do you see in how Honeywell approaches product safety across its various product categories?",
+      "ground_truth": "Honeywell emphasizes safety in its product designs by incorporating features such as installation warnings that require trained technicians, compliance with safety standards like the Americans with Disabilities Act, and certifications for hazardous areas in gas detection products. Additionally, products like the Honeywell Home T4 Pro Thermostat include compressor protection to prevent damage during operation, while the Honeywell Wi-Fi 7-Day Programmable Thermostat contains safety notices regarding lithium batteries. Overall, Honeywell prioritizes user safety and compliance with industry standards in its product offerings.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5"
+      ]
+    },
+    {
+      "id": "AQ25",
+      "class": "global_thematic",
+      "question": "What recurring engineering philosophies appear across the Honeywell product catalog?",
+      "ground_truth": "Honeywell emphasizes safety, reliability, and user-friendly design in its products. For instance, installation warnings for gas detection systems highlight the necessity of trained technicians to prevent electrical hazards. Additionally, many products, such as the Honeywell XNX Universal Transmitter, are certified for hazardous areas, ensuring they meet strict safety standards. The design philosophy also includes features like compressor protection in thermostats to prevent damage and adaptive recovery for optimal HVAC performance. Overall, Honeywell prioritizes robust engineering practices that enhance safety and functionality across its diverse product lines.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4"
+      ]
+    },
+    {
+      "id": "AQ26",
+      "class": "global_thematic",
+      "question": "What recurring engineering philosophies appear across the Honeywell and TechStore product catalogs?",
+      "ground_truth": "Both Honeywell and TechStore emphasize user-centric design and reliability in their product offerings. Honeywell products, such as the T4 Pro and RTH6500WF thermostats, feature adaptive technologies and energy-saving capabilities, demonstrating a commitment to enhancing user comfort and efficiency. TechStore's CodeMaster Pro 2024 and DataVault Enterprise solutions showcase a focus on advanced functionality and security, catering to the needs of developers and businesses. Additionally, both companies prioritize compatibility and support, ensuring their products integrate seamlessly with existing systems and provide ongoing technical assistance.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3"
+      ]
+    },
+    {
+      "id": "AQ27",
+      "class": "global_thematic",
+      "question": "What recurring engineering philosophies appear across the TechStore and Honeywell product catalogs?",
+      "ground_truth": "Both TechStore and Honeywell emphasize user-centric design and functionality in their products. TechStore's offerings, such as CodeMaster Pro 2024 and DataVault Enterprise, highlight advanced features like AI-powered tools, cloud synchronization, and robust support, indicating a focus on enhancing developer productivity and business efficiency. Honeywell's products, including programmable thermostats and commercial building controls, showcase adaptability and energy efficiency, with features like remote access, programmable settings, and compliance with safety standards, reflecting a commitment to user convenience and operational reliability.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1"
+      ]
+    },
+    {
+      "id": "AQ28",
+      "class": "global_thematic",
+      "question": "What patterns do you see in how Honeywell approaches product compatibility and user installation across its product catalog?",
+      "ground_truth": "Honeywell emphasizes compatibility with specific power systems, such as requiring a C wire for its Wi-Fi thermostats and ensuring that various thermostats are compatible only with 24 volt heating and cooling systems, not with 120/240 volt systems. Additionally, many products, like the Honeywell BACnet Fixed Function Thermostat, require trained technicians for installation, highlighting a focus on professional installation for optimal performance. The documentation for products like the VISTA-20P Security System Control Panel also indicates the necessity of precise programming and installation by experienced personnel.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1"
+      ]
+    },
+    {
+      "id": "AQ29",
+      "class": "global_thematic",
+      "question": "What patterns do you see in how Honeywell approaches product design and functionality across its various product categories?",
+      "ground_truth": "Honeywell emphasizes user-friendly design and functionality across its product categories. For instance, the VISTA-20P Security System Control Panel is designed for precise programming to optimize performance in both commercial and residential settings. Similarly, the Honeywell Wi-Fi 7-Day Programmable Thermostat offers remote access and energy-saving features, highlighting a focus on convenience and efficiency. The XNX Universal Transmitter showcases modularity and compatibility with various gas detection technologies, reflecting a commitment to adaptability in industrial applications. Overall, Honeywell's products are characterized by comprehensive documentation, user-friendly interfaces, and a focus on safety and reliability.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20"
+      ]
+    },
+    {
+      "id": "AQ30",
+      "class": "global_thematic",
+      "question": "What recurring engineering philosophies appear across the catalog?",
+      "ground_truth": "The catalog emphasizes user-centric design, with features such as programmable settings in thermostats for personalized comfort, advanced technical support for software products, and robust safety features in industrial products. Additionally, there is a focus on compatibility and integration across devices, as seen in Honeywell's BACnet controllers and TechStore's cloud services, ensuring seamless operation within existing systems.",
+      "source_chunk_ids": [
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:20",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:1",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:2",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:19",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:3",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:4",
+        "4:151305eb-a1d7-4ebc-b4d0-7e795acbc4a6:5"
+      ]
+    }
+  ]
+}
