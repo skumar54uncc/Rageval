@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import type { DashboardSnapshot } from "@/lib/types";
 import { buildInsights, executiveHeadline } from "@/lib/insights";
 import { METRIC_KEYS, METRIC_LABELS } from "@/lib/metrics";
@@ -7,6 +8,9 @@ import { DatasetToggle } from "@/components/Shell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Card } from "@/components/ui/card";
 import { KpiDeck } from "@/components/KpiDeck";
+import { CostPanel } from "@/components/CostPanel";
+import { CacheStatsPanel } from "@/components/CacheStatsPanel";
+import { PerRequestTable } from "@/components/PerRequestTable";
 import { MetricCompareChart } from "@/components/charts/MetricCompareChart";
 import { WinRateBars } from "@/components/charts/WinRateBars";
 import { ClassHeatmap } from "@/components/charts/ClassHeatmap";
@@ -20,19 +24,48 @@ export function Dashboard({ snapshot: s }: Props) {
 
   return (
     <div className="min-h-screen pb-16">
-      <header className="sticky top-0 z-30 border-b border-zinc-200/90 bg-white/90 backdrop-blur-md dark:border-zinc-800/90 dark:bg-zinc-950/90">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between lg:px-6">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-500">
-              Offline evaluation
-            </p>
-            <h1 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-xl">
-              GraphRAG benchmarks
-            </h1>
+      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="mx-auto max-w-6xl px-4 lg:px-6 py-4">
+          {/* Top bar: project name, theme toggle */}
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">GraphEval-Ragas</h1>
+              <p className="text-sm italic text-zinc-600 dark:text-zinc-400 mt-1">
+                Evaluating GraphRAG against vector-baseline RAG on the Honeywell product corpus
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <DatasetToggle active={s.preset} />
+              <ThemeToggle />
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-            <DatasetToggle active={s.preset} />
-            <ThemeToggle />
+
+          {/* Context band: Corpus → Queries → Systems → Metrics */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="text-xs">
+              <div className="font-semibold text-zinc-900 dark:text-white">Corpus</div>
+              <div className="text-zinc-600 dark:text-zinc-400">Honeywell product docs</div>
+            </div>
+            <div className="text-xs">
+              <div className="font-semibold text-zinc-900 dark:text-white">Queries</div>
+              <div className="text-zinc-600 dark:text-zinc-400">30 AutoQ synthetic</div>
+            </div>
+            <div className="text-xs">
+              <div className="font-semibold text-zinc-900 dark:text-white">Systems</div>
+              <div className="text-zinc-600 dark:text-zinc-400">GraphRAG + Baseline RAG</div>
+            </div>
+            <div className="text-xs">
+              <div className="font-semibold text-zinc-900 dark:text-white">Judge</div>
+              <div className="text-zinc-600 dark:text-zinc-400">gpt-4o-mini (Ragas)</div>
+            </div>
+          </div>
+
+          {/* Status bar */}
+          <div className="flex items-center justify-between text-xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-zinc-50 px-3 py-1 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+              ○ Offline evaluation — synced from /eval_outputs
+            </div>
+            <div className="text-zinc-500 dark:text-zinc-600">Generated May 2, 2026</div>
           </div>
         </div>
       </header>
@@ -52,6 +85,15 @@ export function Dashboard({ snapshot: s }: Props) {
         >
           <KpiDeck snapshot={s} />
         </Card>
+
+        <Card
+          title="Cost & token tracking"
+          description="Total eval cost, mean cost per query, and breakdown by system."
+        >
+          <CostPanel snapshot={s} />
+        </Card>
+
+        <CacheStatsPanel snapshot={s} />
 
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -88,6 +130,13 @@ export function Dashboard({ snapshot: s }: Props) {
         </div>
 
         <Card
+          title="Per-request latency & cost detail"
+          description="Click row to expand question, answer, and error details. Latencies in ms. Tokens & cost estimated if backfilled."
+        >
+          <PerRequestTable snapshot={s} />
+        </Card>
+
+        <Card
           title="Findings"
           description="Derived from aggregates only — qualitative checks for demos and reports."
         >
@@ -109,25 +158,49 @@ export function Dashboard({ snapshot: s }: Props) {
           </div>
         </div>
 
-        <Card
-          title="Evaluation figures"
-          description="matplotlib exports bundled with pipeline output."
-          bleed
-        >
-          <FiguresStrip figures={s.figures} />
-        </Card>
+        <CollapsibleFiguresSection figures={s.figures} />
 
-        <footer className="border-t border-zinc-200 pt-8 text-[11px] leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-600">
-          Static bundle from{" "}
-          <code className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-500">
-            eval_outputs/
-          </code>
-          … sync via{" "}
-          <code className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-500">
-            npm run sync-data
-          </code>
-          . Not connected to OTLP/Prometheus{" "}
-          <span className="text-zinc-400 dark:text-zinc-700">—</span> offline eval only.
+        <footer className="mt-16 border-t border-zinc-200 pt-8 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:text-zinc-500">
+          <div className="grid grid-cols-3 gap-6 pb-8">
+            <div>
+              <div className="font-semibold text-zinc-900 dark:text-white mb-2">Project</div>
+              <p>GraphEval-Ragas · Spring 2026 · ITCS 5010-3 · UNC Charlotte</p>
+            </div>
+            <div>
+              <div className="font-semibold text-zinc-900 dark:text-white mb-2">Evaluation</div>
+              <p>
+                Pipeline:{" "}
+                <code className="font-mono text-zinc-700 dark:text-zinc-400">eval/run_week3_pipeline.py</code>
+                <br />
+                Synced from{" "}
+                <code className="font-mono text-zinc-700 dark:text-zinc-400">/eval_outputs</code>
+                <br />
+                Last updated: April 27, 2026
+              </p>
+            </div>
+            <div>
+              <div className="font-semibold text-zinc-900 dark:text-white mb-2">Resources</div>
+              <p>
+                <a href="https://github.com" className="text-blue-600 hover:underline dark:text-blue-400">
+                  GitHub
+                </a>
+                {" · "}
+                <a href="#" className="text-blue-600 hover:underline dark:text-blue-400">
+                  Methodology
+                </a>
+                {" · "}
+                <a href="#" className="text-blue-600 hover:underline dark:text-blue-400">
+                  Report PDF
+                </a>
+              </p>
+            </div>
+          </div>
+          <div className="border-t border-zinc-200 pt-4 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-600">
+            © 2026 UNC Charlotte · ITCS 5010-3 · Evaluation tooling by{" "}
+            <a href="https://www.microsoft.com/research/" className="text-blue-600 hover:underline dark:text-blue-400">
+              GraphRAG Team
+            </a>
+          </div>
         </footer>
       </main>
     </div>
@@ -272,31 +345,133 @@ function FiguresStrip({
 }: {
   figures: DashboardSnapshot["figures"];
 }) {
+  const [expanded, setExpanded] = React.useState<string | null>(null);
+  
   const items = [
     { title: "Metrics by class", src: figures.metricsByClass },
     { title: "Win-rate heatmap", src: figures.winrateHeatmap },
     { title: "Latency comparison", src: figures.latency },
   ];
 
+  // Handle Esc key to close modal
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setExpanded(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   return (
-    <div className="grid gap-px bg-zinc-200 dark:bg-zinc-800 sm:grid-cols-3">
-      {items.map((it) => (
-        <figure key={it.title} className="bg-white dark:bg-zinc-950">
-          <figcaption className="border-b border-zinc-200 px-5 py-2.5 text-[11px] font-medium uppercase tracking-wide text-zinc-600 dark:border-zinc-800 dark:text-zinc-600">
-            {it.title}
-          </figcaption>
-          <div className="bg-zinc-50 p-3 dark:bg-zinc-900/40">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={it.src}
-              alt=""
-              role="presentation"
-              className="h-auto w-full object-contain"
-              loading="lazy"
-            />
+    <>
+      {/* Grid of clickable thumbnail figures */}
+      <div className="grid gap-px bg-zinc-200 dark:bg-zinc-800 sm:grid-cols-3">
+        {items.map((it) => (
+          <figure
+            key={it.title}
+            className="bg-white dark:bg-zinc-950 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
+            onClick={() => setExpanded(it.title)}
+          >
+            <figcaption className="border-b border-zinc-200 px-5 py-2.5 text-[11px] font-medium uppercase tracking-wide text-zinc-600 dark:border-zinc-800 dark:text-zinc-600">
+              {it.title}
+              <span className="ml-2 text-[10px] text-zinc-400 dark:text-zinc-500">click to expand</span>
+            </figcaption>
+            <div className="bg-zinc-50 p-3 dark:bg-zinc-900/40">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={it.src}
+                alt=""
+                role="presentation"
+                className="h-auto w-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+        ))}
+      </div>
+
+      {/* Expanded modal overlay */}
+      {expanded && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setExpanded(null)}
+        >
+          <div
+            className="relative max-h-[90vh] w-full max-w-4xl rounded-lg bg-white dark:bg-zinc-950 shadow-2xl overflow-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header with title and close button */}
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-white px-6 py-4 dark:border-zinc-800 dark:bg-zinc-950">
+              <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">{expanded}</h3>
+              <button
+                onClick={() => setExpanded(null)}
+                className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-900 dark:hover:text-white"
+                aria-label="Close"
+              >
+                <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Full-size figure */}
+            <div className="p-6 bg-zinc-50 dark:bg-zinc-900/40">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={items.find((it) => it.title === expanded)?.src}
+                alt={expanded}
+                className="h-auto w-full object-contain"
+              />
+            </div>
+
+            {/* Footer with info */}
+            <div className="border-t border-zinc-200 bg-white px-6 py-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+              Click outside or press Esc to close · matplotlib export from evaluation pipeline
+            </div>
           </div>
-        </figure>
-      ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+function CollapsibleFiguresSection({
+  figures,
+}: {
+  figures: DashboardSnapshot["figures"];
+}) {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <div className="rounded-lg border border-zinc-200 overflow-hidden dark:border-zinc-800">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-5 py-3.5 bg-white hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800"
+      >
+        <div className="text-left">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
+            Pipeline outputs (matplotlib)
+          </h3>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+            Offline pipeline figures — click to expand
+          </p>
+        </div>
+        <svg
+          className={`h-5 w-5 text-zinc-500 transition-transform ${open ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </button>
+      {open && (
+        <div className="p-4 bg-zinc-50 dark:bg-zinc-900/40">
+          <FiguresStrip figures={figures} />
+        </div>
+      )}
     </div>
   );
 }

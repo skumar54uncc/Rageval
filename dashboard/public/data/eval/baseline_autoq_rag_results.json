@@ -1,0 +1,452 @@
+[
+  {
+    "id": "AQ01",
+    "class": "local_specific",
+    "question": "What is the weight of the Honeywell Xenon 1902 Cordless Area-Imaging Scanner?",
+    "baseline_answer": "The weight of the Honeywell Xenon 1902 Cordless Area-Imaging Scanner is 214 g.",
+    "retrieved_contexts": [
+      "Product ID: HW-SC-XENON1902\nName: Honeywell Xenon 1902 Cordless Area-Imaging Scanner\nDescription: Cordless handheld area-imaging barcode scanner using Bluetooth as the standard wireless interface.\nBattery: 1800 mAh lithium-ion, rechargeable\nInput Voltage: 5 VDC\nReads per Charge: Up to 50,000\nStandby Power Consumption: 0.5 W\nWeight: 214 g\nProtection Rating: IP41 (protection against solid foreign objects 1 mm or greater and against vertically falling water drops)\nRuggedness: Shockproof design",
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Operating Humidity: 20 to 90% relative humidity, non-condensing\nDimensions: 160 mm x 197 mm x 114 mm (compact); L370 mm x W280 mm x D180 mm with flow housing\nWeight: 2.8 kg (LM25 aluminum alloy)\nPower: 24 VDC nominal\nOutput Signal: 4-20 mA with HART 6.0 protocol (standard)\nOptional Output Modules (mutually exclusive with each other but compatible with 4-20mA/HART):",
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets"
+    ],
+    "latency_seconds": 1.86,
+    "error": null
+  },
+  {
+    "id": "AQ02",
+    "class": "local_specific",
+    "question": "What is the temperature range for cooling for the Honeywell Home T4 Pro Programmable Thermostat?",
+    "baseline_answer": "The temperature range for cooling for the Honeywell Home T4 Pro Programmable Thermostat is 50 F to 99 F (10 C to 37 C).",
+    "retrieved_contexts": [
+      "- Cool: 50 F to 99 F (10 C to 37 C)\nSystem Modes: Heat, Cool, Off, and Emergency Heat (TH4210U only)\nFan Modes: Auto (fan runs only when heating or cooling is active) and On (fan runs continuously)\nKeypad Lockout: OFF (unlocked), PART (temperature changes allowed only), ON (no access). Unlock password is 1234.\nPackage Includes: T4 Pro thermostat, UWP mounting system, decorative cover plate, screws and anchors, two AA batteries, literature.",
+      "Product ID: HW-TH-T4PRO\nName: Honeywell Home T4 Pro Programmable Thermostat (TH4110U2005)",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available."
+    ],
+    "latency_seconds": 1.61,
+    "error": null
+  },
+  {
+    "id": "AQ03",
+    "class": "local_specific",
+    "question": "What is the power requirement for the Honeywell Wi-Fi 7-Day Programmable Thermostat?",
+    "baseline_answer": "The Honeywell Wi-Fi 7-Day Programmable Thermostat requires a C (common) wire to supply 24 VAC power to the thermostat.",
+    "retrieved_contexts": [
+      "Power Requirement: Requires a C (common) wire to supply 24 VAC power to the thermostat. Many older mechanical or battery-only thermostats do not have a C wire; check wifithermostat.com for adapter guidance.\nSystem Modes: Heat, Cool, Off, EM HEAT (for heat pumps with auxiliary heat; compressor is locked out in this mode)",
+      "Product ID: HW-TH-RTH6500WF\nName: Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF / RTH65801006)\nDescription: Wi-Fi connected programmable thermostat with remote access through the Honeywell Home app via a Comfort account. Pre-set with energy-saving programs for four time periods; default settings can reduce heating and cooling expenses by as much as 33% when used as directed (savings vary by region and usage).",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Power: Two AA alkaline batteries (recommended); low-battery icon appears approximately two months before replacement is required. When battery power is critically low, only the BATT indicator, alert icon, and battery icon remain visible.\nSystem Compatibility: 24 volt heating and cooling systems only. NOT compatible with 120/240 volt line voltage systems.\nTemperature Range:\n- Heat: 40 F to 90 F (4.5 C to 32 C)\n- Cool: 50 F to 99 F (10 C to 37 C)",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS"
+    ],
+    "latency_seconds": 1.33,
+    "error": null
+  },
+  {
+    "id": "AQ04",
+    "class": "local_specific",
+    "question": "What is the price of CodeMaster Pro 2024?",
+    "baseline_answer": "The price of CodeMaster Pro 2024 is $99.99 per year.",
+    "retrieved_contexts": [
+      "Product ID: TS-PS-001\nName: CodeMaster Pro 2024\nDescription: Advanced integrated development environment (IDE) for Java, Python, and C++ developers. Features include real-time code analysis, intelligent code completion, built-in debugger, and cloud synchronization.\nPrice: $99.99 per year\nSystem Requirements: Windows 10+, macOS 10.14+, Linux (Ubuntu 18.04+)\nKey Features:\n- AI-powered code completion\n- Cross-platform debugging tools\n- Version control integration (Git, SVN)",
+      "- Cool: 50 F to 99 F (10 C to 37 C)\nSystem Modes: Heat, Cool, Off, and Emergency Heat (TH4210U only)\nFan Modes: Auto (fan runs only when heating or cooling is active) and On (fan runs continuously)\nKeypad Lockout: OFF (unlocked), PART (temperature changes allowed only), ON (no access). Unlock password is 1234.\nPackage Includes: T4 Pro thermostat, UWP mounting system, decorative cover plate, screws and anchors, two AA batteries, literature.",
+      "Product ID: HW-TH-T4PRO\nName: Honeywell Home T4 Pro Programmable Thermostat (TH4110U2005)",
+      "Product ID: TS-HW-001\nName: CloudSync Pro 4K Webcam\nDescription: Ultra-high definition webcam with 4K resolution at 60fps. Includes built-in microphone array, auto-focus, and low-light correction for superior video conferencing.\nPrice: $149.99\nConnectivity: USB 3.0, USB-C adapter included\nSpecifications:\n- Resolution: 4K (3840 x 2160)\n- Frame Rate: 60 fps\n- Field of View: 80-degree wide angle\n- Built-in noise cancellation microphone\n- Compatibility: Windows, macOS, Linux",
+      "Product ID: TS-HW-002\nName: ErgoPro Wireless Mouse\nDescription: Ergonomic wireless mouse with precision tracking and customizable buttons. Designed to reduce strain during long work sessions with a contoured shape for wrist support.\nPrice: $49.99\nWireless Protocol: 2.4 GHz (with USB receiver)\nFeatures:\n- 3 programmable buttons\n- Adjustable DPI (800-3200)\n- 40-hour battery life\n- Compatible with most operating systems\n- Ambidextrous design option available\n\nPRODUCT CATEGORY: CLOUD SERVICES"
+    ],
+    "latency_seconds": 1.06,
+    "error": null
+  },
+  {
+    "id": "AQ05",
+    "class": "local_specific",
+    "question": "What is the power requirement for the Honeywell Home T4 Pro Programmable Thermostat?",
+    "baseline_answer": "The Honeywell Home T4 Pro Programmable Thermostat requires a C (common) wire to supply 24 VAC power to the thermostat.",
+    "retrieved_contexts": [
+      "Product ID: HW-TH-T4PRO\nName: Honeywell Home T4 Pro Programmable Thermostat (TH4110U2005)",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Power Requirement: Requires a C (common) wire to supply 24 VAC power to the thermostat. Many older mechanical or battery-only thermostats do not have a C wire; check wifithermostat.com for adapter guidance.\nSystem Modes: Heat, Cool, Off, EM HEAT (for heat pumps with auxiliary heat; compressor is locked out in this mode)",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "- Cool: 50 F to 99 F (10 C to 37 C)\nSystem Modes: Heat, Cool, Off, and Emergency Heat (TH4210U only)\nFan Modes: Auto (fan runs only when heating or cooling is active) and On (fan runs continuously)\nKeypad Lockout: OFF (unlocked), PART (temperature changes allowed only), ON (no access). Unlock password is 1234.\nPackage Includes: T4 Pro thermostat, UWP mounting system, decorative cover plate, screws and anchors, two AA batteries, literature."
+    ],
+    "latency_seconds": 1.33,
+    "error": null
+  },
+  {
+    "id": "AQ06",
+    "class": "local_specific",
+    "question": "What is the weight of the Honeywell XNX Universal Transmitter?",
+    "baseline_answer": "The weight of the Honeywell XNX Universal Transmitter is 2.8 kg.",
+    "retrieved_contexts": [
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Operating Humidity: 20 to 90% relative humidity, non-condensing\nDimensions: 160 mm x 197 mm x 114 mm (compact); L370 mm x W280 mm x D180 mm with flow housing\nWeight: 2.8 kg (LM25 aluminum alloy)\nPower: 24 VDC nominal\nOutput Signal: 4-20 mA with HART 6.0 protocol (standard)\nOptional Output Modules (mutually exclusive with each other but compatible with 4-20mA/HART):",
+      "Product ID: HW-SC-XENON1902\nName: Honeywell Xenon 1902 Cordless Area-Imaging Scanner\nDescription: Cordless handheld area-imaging barcode scanner using Bluetooth as the standard wireless interface.\nBattery: 1800 mAh lithium-ion, rechargeable\nInput Voltage: 5 VDC\nReads per Charge: Up to 50,000\nStandby Power Consumption: 0.5 W\nWeight: 214 g\nProtection Rating: IP41 (protection against solid foreign objects 1 mm or greater and against vertically falling water drops)\nRuggedness: Shockproof design",
+      "Display: 2.5 inch high-resolution custom backlit LCD dot matrix showing gas reading, gas name and units, fault and alarm status, large numeric concentration or LEL display, and bar graph\nUser Interface: Non-intrusive four-button magnetic interface (operated with an external magnetic wand, no enclosure opening required)\nRemote Sensor Option: Up to 50 ft (15.2 m) from the transmitter for catalytic bead and toxic sensors"
+    ],
+    "latency_seconds": 0.9,
+    "error": null
+  },
+  {
+    "id": "AQ07",
+    "class": "local_specific",
+    "question": "How much SSD storage is included?",
+    "baseline_answer": "The CloudHost Business Plan includes 500 GB SSD storage.",
+    "retrieved_contexts": [
+      "Product ID: TS-PS-002\nName: DataVault Enterprise\nDescription: Comprehensive data backup and recovery solution for businesses. Supports continuous backup, incremental backups, and cloud archival with military-grade encryption.\nPrice: $199.99 per month (per 100 GB)\nCompatibility: Windows Server, Linux, cloud platforms (AWS, Azure, GCP)\nKey Features:\n- Real-time continuous backup\n- Ransomware protection\n- Automated disaster recovery\n- Compliance with HIPAA, GDPR, SOC 2\n- Unlimited user access",
+      "Product ID: TS-CS-001\nName: CloudHost Business Plan\nDescription: Scalable cloud hosting platform with automatic load balancing, auto-scaling, and 99.99% uptime SLA. Includes managed databases, CDN, and DDoS protection.\nPrice: $499.99 per month (base) + usage\nRegions: 15 global data centers\nInclusions:\n- 500 GB SSD storage\n- Unlimited bandwidth\n- 24/7 monitoring and incident response\n- Database management (MySQL, PostgreSQL, MongoDB)\n- API rate: 1 million requests/month included",
+      "TechStore Catalog - Electronics & Software Solutions\n\nPRODUCT CATEGORY: PRODUCTIVITY SOFTWARE",
+      "Product ID: TS-PS-001\nName: CodeMaster Pro 2024\nDescription: Advanced integrated development environment (IDE) for Java, Python, and C++ developers. Features include real-time code analysis, intelligent code completion, built-in debugger, and cloud synchronization.\nPrice: $99.99 per year\nSystem Requirements: Windows 10+, macOS 10.14+, Linux (Ubuntu 18.04+)\nKey Features:\n- AI-powered code completion\n- Cross-platform debugging tools\n- Version control integration (Git, SVN)",
+      "Communications: BACnet MS/TP over EIA-485 twisted-pair. Each unit exerts 1/4 unit load on the MS/TP LAN.\nTransmission Speeds: 9.6, 19.2, 38.4, or 76.8 Kbps (configured at the global controller)\nNetwork Topology: Bus (daisy chain)\nMaximum Segment Length: 4000 ft (1071 m) using recommended cable; repeaters required beyond this distance, with a maximum of three repeaters between any two devices.\nMaximum Devices: 128 master devices maximum per network; 255 total devices (master plus slave) overall."
+    ],
+    "latency_seconds": 0.89,
+    "error": null
+  },
+  {
+    "id": "AQ08",
+    "class": "local_specific",
+    "question": "What is the temperature range for cooling in the Honeywell Home T4 Pro Programmable Thermostat?",
+    "baseline_answer": "The temperature range for cooling in the Honeywell Home T4 Pro Programmable Thermostat is 50 F to 99 F (10 C to 37 C).",
+    "retrieved_contexts": [
+      "- Cool: 50 F to 99 F (10 C to 37 C)\nSystem Modes: Heat, Cool, Off, and Emergency Heat (TH4210U only)\nFan Modes: Auto (fan runs only when heating or cooling is active) and On (fan runs continuously)\nKeypad Lockout: OFF (unlocked), PART (temperature changes allowed only), ON (no access). Unlock password is 1234.\nPackage Includes: T4 Pro thermostat, UWP mounting system, decorative cover plate, screws and anchors, two AA batteries, literature.",
+      "Product ID: HW-TH-T4PRO\nName: Honeywell Home T4 Pro Programmable Thermostat (TH4110U2005)",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display."
+    ],
+    "latency_seconds": 1.54,
+    "error": null
+  },
+  {
+    "id": "AQ09",
+    "class": "local_global",
+    "question": "Which Honeywell thermostats are programmable and what power sources do they use?",
+    "baseline_answer": "The programmable Honeywell thermostats are:\n\n1. Honeywell Home T3 Pro Smart Thermostat (HW-TH-T3PRO) - Power: Two AA batteries.\n2. Honeywell Wi-Fi 7-Day Programmable Thermostat (HW-TH-RTH6500WF) - Power source not specified in the context.\n3. Honeywell RTH2300/RTH221 Series Programmable Thermostat (HW-TH-RTH2300) - Power source not specified in the context.\n\nThe power sources for the RTH6500WF and RTH2300 are not provided in the context.",
+    "retrieved_contexts": [
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Product ID: HW-TH-RTH6500WF\nName: Honeywell Wi-Fi 7-Day Programmable Thermostat (RTH6500WF / RTH65801006)\nDescription: Wi-Fi connected programmable thermostat with remote access through the Honeywell Home app via a Comfort account. Pre-set with energy-saving programs for four time periods; default settings can reduce heating and cooling expenses by as much as 33% when used as directed (savings vary by region and usage).",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available."
+    ],
+    "latency_seconds": 2.25,
+    "error": null
+  },
+  {
+    "id": "AQ10",
+    "class": "local_global",
+    "question": "What are the key features of CodeMaster Pro 2024 and DataVault Enterprise?",
+    "baseline_answer": "**Key Features of CodeMaster Pro 2024:**\n- AI-powered code completion\n- Cross-platform debugging tools\n- Version control integration (Git, SVN)\n\n**Key Features of DataVault Enterprise:**\n- Real-time continuous backup\n- Ransomware protection\n- Automated disaster recovery\n- Compliance with HIPAA, GDPR, SOC 2\n- Unlimited user access",
+    "retrieved_contexts": [
+      "Product ID: TS-PS-001\nName: CodeMaster Pro 2024\nDescription: Advanced integrated development environment (IDE) for Java, Python, and C++ developers. Features include real-time code analysis, intelligent code completion, built-in debugger, and cloud synchronization.\nPrice: $99.99 per year\nSystem Requirements: Windows 10+, macOS 10.14+, Linux (Ubuntu 18.04+)\nKey Features:\n- AI-powered code completion\n- Cross-platform debugging tools\n- Version control integration (Git, SVN)",
+      "Product ID: TS-PS-002\nName: DataVault Enterprise\nDescription: Comprehensive data backup and recovery solution for businesses. Supports continuous backup, incremental backups, and cloud archival with military-grade encryption.\nPrice: $199.99 per month (per 100 GB)\nCompatibility: Windows Server, Linux, cloud platforms (AWS, Azure, GCP)\nKey Features:\n- Real-time continuous backup\n- Ransomware protection\n- Automated disaster recovery\n- Compliance with HIPAA, GDPR, SOC 2\n- Unlimited user access",
+      "- Cool: 50 F to 99 F (10 C to 37 C)\nSystem Modes: Heat, Cool, Off, and Emergency Heat (TH4210U only)\nFan Modes: Auto (fan runs only when heating or cooling is active) and On (fan runs continuously)\nKeypad Lockout: OFF (unlocked), PART (temperature changes allowed only), ON (no access). Unlock password is 1234.\nPackage Includes: T4 Pro thermostat, UWP mounting system, decorative cover plate, screws and anchors, two AA batteries, literature.",
+      "Typical Deployment: Small-to-medium commercial and residential intrusion detection.",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration."
+    ],
+    "latency_seconds": 2.02,
+    "error": null
+  },
+  {
+    "id": "AQ11",
+    "class": "local_global",
+    "question": "Which Honeywell products are compatible with 24 VAC power supply?",
+    "baseline_answer": "I do not know.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries."
+    ],
+    "latency_seconds": 0.79,
+    "error": null
+  },
+  {
+    "id": "AQ12",
+    "class": "local_global",
+    "question": "What are the power requirements for the Honeywell XNX Universal Transmitter and how do they compare to the CodeMaster Pro 2024 IDE?",
+    "baseline_answer": "I do not know.",
+    "retrieved_contexts": [
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.",
+      "Display: 2.5 inch high-resolution custom backlit LCD dot matrix showing gas reading, gas name and units, fault and alarm status, large numeric concentration or LEL display, and bar graph\nUser Interface: Non-intrusive four-button magnetic interface (operated with an external magnetic wand, no enclosure opening required)\nRemote Sensor Option: Up to 50 ft (15.2 m) from the transmitter for catalytic bead and toxic sensors",
+      "Product ID: HW-SC-XENON1902\nName: Honeywell Xenon 1902 Cordless Area-Imaging Scanner\nDescription: Cordless handheld area-imaging barcode scanner using Bluetooth as the standard wireless interface.\nBattery: 1800 mAh lithium-ion, rechargeable\nInput Voltage: 5 VDC\nReads per Charge: Up to 50,000\nStandby Power Consumption: 0.5 W\nWeight: 214 g\nProtection Rating: IP41 (protection against solid foreign objects 1 mm or greater and against vertically falling water drops)\nRuggedness: Shockproof design",
+      "Product ID: TS-PS-001\nName: CodeMaster Pro 2024\nDescription: Advanced integrated development environment (IDE) for Java, Python, and C++ developers. Features include real-time code analysis, intelligent code completion, built-in debugger, and cloud synchronization.\nPrice: $99.99 per year\nSystem Requirements: Windows 10+, macOS 10.14+, Linux (Ubuntu 18.04+)\nKey Features:\n- AI-powered code completion\n- Cross-platform debugging tools\n- Version control integration (Git, SVN)"
+    ],
+    "latency_seconds": 0.8,
+    "error": null
+  },
+  {
+    "id": "AQ13",
+    "class": "local_global",
+    "question": "What are the key features of the Honeywell XNX transmitter and the Honeywell VISTA-20P security system?",
+    "baseline_answer": "The key features of the Honeywell XNX transmitter include:\n\n- High-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards.\n- Modular input and output options with over 200 unique configurations.\n- Certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.\n- Comes with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD.\n\nThe key features of the Honeywell VISTA-20P security system include:\n\n- Widely deployed commercial and residential security control panel.\n- Requires precise programming for optimal performance.\n- Official programming manual covers data field programming, output device programming, and zone type definitions.\n- Comprehensive Programming Guide published by Honeywell for configuration.",
+    "retrieved_contexts": [
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-SC-XENON1902\nName: Honeywell Xenon 1902 Cordless Area-Imaging Scanner\nDescription: Cordless handheld area-imaging barcode scanner using Bluetooth as the standard wireless interface.\nBattery: 1800 mAh lithium-ion, rechargeable\nInput Voltage: 5 VDC\nReads per Charge: Up to 50,000\nStandby Power Consumption: 0.5 W\nWeight: 214 g\nProtection Rating: IP41 (protection against solid foreign objects 1 mm or greater and against vertically falling water drops)\nRuggedness: Shockproof design"
+    ],
+    "latency_seconds": 4.35,
+    "error": null
+  },
+  {
+    "id": "AQ14",
+    "class": "local_global",
+    "question": "What are the power requirements for the Honeywell XNX Universal Transmitter and the Honeywell VISTA-20P Security System Control Panel?",
+    "baseline_answer": "I do not know.",
+    "retrieved_contexts": [
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration.",
+      "Product ID: HW-SC-XENON1902\nName: Honeywell Xenon 1902 Cordless Area-Imaging Scanner\nDescription: Cordless handheld area-imaging barcode scanner using Bluetooth as the standard wireless interface.\nBattery: 1800 mAh lithium-ion, rechargeable\nInput Voltage: 5 VDC\nReads per Charge: Up to 50,000\nStandby Power Consumption: 0.5 W\nWeight: 214 g\nProtection Rating: IP41 (protection against solid foreign objects 1 mm or greater and against vertically falling water drops)\nRuggedness: Shockproof design",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available."
+    ],
+    "latency_seconds": 0.84,
+    "error": null
+  },
+  {
+    "id": "AQ15",
+    "class": "local_global",
+    "question": "What are the key features of the productivity software and cloud services offered by TechStore?",
+    "baseline_answer": "The key features of the productivity software and cloud services offered by TechStore include:\n\n1. **CodeMaster Pro 2024**:\n   - AI-powered code completion\n   - Cross-platform debugging tools\n   - Version control integration (Git, SVN)\n   - Real-time code analysis\n   - Intelligent code completion\n   - Built-in debugger\n   - Cloud synchronization\n\n2. **DataVault Enterprise**:\n   - Real-time continuous backup\n   - Ransomware protection\n   - Automated disaster recovery\n   - Compliance with HIPAA, GDPR, SOC 2\n   - Unlimited user access\n   - Supports continuous backup, incremental backups, and cloud archival with military-grade encryption.",
+    "retrieved_contexts": [
+      "TechStore Catalog - Electronics & Software Solutions\n\nPRODUCT CATEGORY: PRODUCTIVITY SOFTWARE",
+      "COMPANY INFO:\nTechStore has been serving enterprise and individual customers since 2005. We pride ourselves on delivering cutting-edge technology solutions with exceptional customer support. Visit www.techstore-catalog.com for more information.",
+      "COMPANY INFO:",
+      "Product ID: TS-PS-001\nName: CodeMaster Pro 2024\nDescription: Advanced integrated development environment (IDE) for Java, Python, and C++ developers. Features include real-time code analysis, intelligent code completion, built-in debugger, and cloud synchronization.\nPrice: $99.99 per year\nSystem Requirements: Windows 10+, macOS 10.14+, Linux (Ubuntu 18.04+)\nKey Features:\n- AI-powered code completion\n- Cross-platform debugging tools\n- Version control integration (Git, SVN)",
+      "Product ID: TS-PS-002\nName: DataVault Enterprise\nDescription: Comprehensive data backup and recovery solution for businesses. Supports continuous backup, incremental backups, and cloud archival with military-grade encryption.\nPrice: $199.99 per month (per 100 GB)\nCompatibility: Windows Server, Linux, cloud platforms (AWS, Azure, GCP)\nKey Features:\n- Real-time continuous backup\n- Ransomware protection\n- Automated disaster recovery\n- Compliance with HIPAA, GDPR, SOC 2\n- Unlimited user access"
+    ],
+    "latency_seconds": 2.95,
+    "error": null
+  },
+  {
+    "id": "AQ16",
+    "class": "local_global",
+    "question": "What are the power requirements for the Honeywell XNX Universal Transmitter and what type of power supply is included with the TechStore service?",
+    "baseline_answer": "The power requirements for the Honeywell XNX Universal Transmitter are 24 VDC nominal. The context does not specify the type of power supply included with the TechStore service.",
+    "retrieved_contexts": [
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.",
+      "Display: 2.5 inch high-resolution custom backlit LCD dot matrix showing gas reading, gas name and units, fault and alarm status, large numeric concentration or LEL display, and bar graph\nUser Interface: Non-intrusive four-button magnetic interface (operated with an external magnetic wand, no enclosure opening required)\nRemote Sensor Option: Up to 50 ft (15.2 m) from the transmitter for catalytic bead and toxic sensors",
+      "Product ID: HW-SC-XENON1902\nName: Honeywell Xenon 1902 Cordless Area-Imaging Scanner\nDescription: Cordless handheld area-imaging barcode scanner using Bluetooth as the standard wireless interface.\nBattery: 1800 mAh lithium-ion, rechargeable\nInput Voltage: 5 VDC\nReads per Charge: Up to 50,000\nStandby Power Consumption: 0.5 W\nWeight: 214 g\nProtection Rating: IP41 (protection against solid foreign objects 1 mm or greater and against vertically falling water drops)\nRuggedness: Shockproof design",
+      "Operating Humidity: 20 to 90% relative humidity, non-condensing\nDimensions: 160 mm x 197 mm x 114 mm (compact); L370 mm x W280 mm x D180 mm with flow housing\nWeight: 2.8 kg (LM25 aluminum alloy)\nPower: 24 VDC nominal\nOutput Signal: 4-20 mA with HART 6.0 protocol (standard)\nOptional Output Modules (mutually exclusive with each other but compatible with 4-20mA/HART):"
+    ],
+    "latency_seconds": 1.44,
+    "error": null
+  },
+  {
+    "id": "AQ17",
+    "class": "global_specific",
+    "question": "Compare the system compatibility across Honeywell's thermostats.",
+    "baseline_answer": "Honeywell's thermostats vary in system compatibility:\n\n1. **Honeywell BACnet Fixed Function Thermostat (TB3026B)**: Compatible with fan coil, heat pump, and conventional rooftop HVAC systems. It operates as a BACnet controller for integration with building automation systems.\n\n2. **Honeywell Home T3 Pro Smart Thermostat (HW-TH-T3PRO)**: Designed for conventional and heat pump HVAC systems, offering programmable features and scheduling.\n\n3. **Honeywell RTH2300/RTH221 Series Programmable Thermostat (HW-TH-RTH2300)**: An entry-level thermostat that is also compatible with conventional HVAC systems, pre-programmed for easy setup.\n\nIn summary, the TB3026B is suitable for commercial systems and building automation, while the T3 Pro and RTH2300 are geared towards residential conventional and heat pump systems.",
+    "retrieved_contexts": [
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display."
+    ],
+    "latency_seconds": 4.45,
+    "error": null
+  },
+  {
+    "id": "AQ18",
+    "class": "global_specific",
+    "question": "Compare the user interface features across Honeywell's thermostats.",
+    "baseline_answer": "Honeywell's thermostats feature varying user interface elements:\n\n1. **Honeywell BACnet Fixed Function Thermostat (TB3026B)**: This thermostat includes a built-in temperature and humidity sensor and operates as a BACnet controller, allowing integration with building automation systems. It is designed for commercial use with multiple pre-loaded applications.\n\n2. **Honeywell Home T3 Pro Smart Thermostat**: This model offers a programmable interface with scheduling capabilities, a backlit display, and simple three-button control, making it user-friendly for conventional and heat pump HVAC systems.\n\n3. **Honeywell RTH2300/RTH221 Series Programmable Thermostat**: This entry-level thermostat is pre-programmed for easy setup, requiring only the time and day to be set. It features a backlight that stays lit for 12 seconds upon button press and includes compressor protection notifications.\n\nOverall, the T3 Pro and RTH2300 models emphasize user-friendly programming and display features, while the TB3026B is more complex, catering to commercial applications with integration capabilities.",
+    "retrieved_contexts": [
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display."
+    ],
+    "latency_seconds": 4.55,
+    "error": null
+  },
+  {
+    "id": "AQ19",
+    "class": "global_specific",
+    "question": "Compare the key features of Honeywell's thermostats.",
+    "baseline_answer": "Honeywell offers a variety of thermostats with distinct features:\n\n1. **Honeywell BACnet Fixed Function Thermostat (TB3026B)**:\n   - Configurable for commercial use with 19 pre-loaded applications.\n   - Supports fan coil, heat pump, and conventional rooftop HVAC systems.\n   - Features built-in temperature and humidity sensors.\n   - Functions as a BACnet controller over an MS/TP LAN for building automation integration.\n   - A wireless sensor variant is available.\n\n2. **Honeywell RTH2300/RTH221 Series Programmable Thermostat**:\n   - Entry-level 5-2 day programmable thermostat.\n   - Pre-programmed and ready to use; requires only time and day setting.\n   - Backlight activates for 12 seconds upon button press.\n   - Includes compressor protection feature.\n\n3. **Honeywell Home T3 Pro Smart Thermostat**:\n   - Programmable thermostat for conventional and heat pump HVAC systems.\n   - Offers scheduling and a backlit display.\n   - Simple three-button control for ease of use.\n   - Comes with a UWP mounting system and decorative cover plate.\n\nEach thermostat is designed for different applications, from commercial to residential, with varying levels of programmability and features.",
+    "retrieved_contexts": [
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display.",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries."
+    ],
+    "latency_seconds": 5.52,
+    "error": null
+  },
+  {
+    "id": "AQ20",
+    "class": "global_specific",
+    "question": "Compare the system compatibility and power requirements across Honeywell's programmable thermostats.",
+    "baseline_answer": "The Honeywell programmable thermostats have varying system compatibility and power requirements:\n\n1. **Honeywell Home T3 Pro Smart Thermostat (HW-TH-T3PRO)**:\n   - **System Compatibility**: Designed for conventional and heat pump HVAC systems.\n   - **Power Requirements**: Operates on two AA batteries.\n\n2. **Honeywell BACnet Fixed Function Thermostat (HW-CB-TB3026B)**:\n   - **System Compatibility**: Configurable for fan coil, heat pump, and conventional rooftop HVAC systems. It also functions as a BACnet controller for building automation systems.\n   - **Power Requirements**: Not specified in the provided context.\n\n3. **Honeywell RTH2300/RTH221 Series Programmable Thermostat (HW-TH-RTH2300)**:\n   - **System Compatibility**: Entry-level thermostat, specifics on HVAC compatibility are not detailed in the context.\n   - **Power Requirements**: Not specified in the provided context.\n\nIn summary, the T3 Pro is specifically compatible with conventional and heat pump systems and uses AA batteries, while the BACnet thermostat supports a broader range of commercial applications but lacks detailed power information. The RTH2300's compatibility and power requirements are not clearly defined.",
+    "retrieved_contexts": [
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display.",
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets"
+    ],
+    "latency_seconds": 6.3,
+    "error": null
+  },
+  {
+    "id": "AQ21",
+    "class": "global_specific",
+    "question": "Compare the features of Honeywell's programmable thermostats.",
+    "baseline_answer": "Honeywell offers several programmable thermostats with varying features:\n\n1. **Honeywell RTH2300/RTH221 Series Programmable Thermostat (HW-TH-RTH2300)**:\n   - Entry-level 5-2 day programmable thermostat.\n   - Pre-programmed and ready to operate out of the box; user only needs to set the time and day.\n   - Backlight stays lit for 12 seconds when any button is pressed.\n   - Compressor protection feature when \"Cool On\" flashes on the display.\n\n2. **Honeywell BACnet Fixed Function Thermostat (TB3026B)**:\n   - Configurable commercial thermostat with 19 pre-loaded applications for various HVAC systems.\n   - Communicating intelligent sensor-controller with built-in temperature and humidity sensors.\n   - Operates as a BACnet controller over an MS/TP LAN for integration with building automation systems.\n   - A wireless sensor variant is also available.\n\n3. **Honeywell Home T3 Pro Smart Thermostat (HW-TH-T3PRO)**:\n   - Designed for conventional and heat pump HVAC systems.\n   - Provides scheduling capabilities, a backlit display, and simple three-button control.\n   - Includes a decorative cover plate and requires two AA batteries.\n\nEach thermostat is tailored for different applications, from residential to commercial use, with varying levels of complexity and features.",
+    "retrieved_contexts": [
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "PRODUCT CATEGORY: COMMERCIAL BUILDING CONTROLS"
+    ],
+    "latency_seconds": 6.98,
+    "error": null
+  },
+  {
+    "id": "AQ22",
+    "class": "global_specific",
+    "question": "Compare the power requirements across Honeywell's thermostats.",
+    "baseline_answer": "The Honeywell Home T3 Pro Smart Thermostat requires two AA batteries and also needs a C (common) wire to supply 24 VAC power. In contrast, the Honeywell BACnet Fixed Function Thermostat (TB3026B) does not specify its power requirements in the provided context. Therefore, I cannot compare the power requirements of the two thermostats beyond what is mentioned for the T3 Pro.",
+    "retrieved_contexts": [
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-TH-T3PRO\nName: Honeywell Home T3 Pro Smart Thermostat\nDescription: Programmable thermostat designed for conventional and heat pump HVAC systems. Provides scheduling, backlit display, and simple three-button control.\nDecorative Cover Plate Dimensions: 4.72 in H x 5.9 in W (120 mm H x 150 mm W)\nPower: Two AA batteries included\nPackage Includes: T3 Pro thermostat, UWP mounting system, small decorative cover plate, screws and anchors, two AA batteries.",
+      "Power Requirement: Requires a C (common) wire to supply 24 VAC power to the thermostat. Many older mechanical or battery-only thermostats do not have a C wire; check wifithermostat.com for adapter guidance.\nSystem Modes: Heat, Cool, Off, EM HEAT (for heat pumps with auxiliary heat; compressor is locked out in this mode)",
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available."
+    ],
+    "latency_seconds": 2.67,
+    "error": null
+  },
+  {
+    "id": "AQ23",
+    "class": "global_specific",
+    "question": "Compare the system modes available across Honeywell's programmable thermostats.",
+    "baseline_answer": "Honeywell's programmable thermostats offer various system modes. The T4 Pro thermostat (TH4210U) includes the following modes: Heat, Cool, Off, and Emergency Heat. It also has fan modes of Auto (fan runs only when heating or cooling is active) and On (fan runs continuously). The RTH2300/RTH221 Series is an entry-level thermostat that is pre-programmed and ready to operate, but specific system modes are not detailed in the provided context. Overall, the T4 Pro has more advanced options compared to the RTH2300/RTH221 Series.",
+    "retrieved_contexts": [
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "- Cool: 50 F to 99 F (10 C to 37 C)\nSystem Modes: Heat, Cool, Off, and Emergency Heat (TH4210U only)\nFan Modes: Auto (fan runs only when heating or cooling is active) and On (fan runs continuously)\nKeypad Lockout: OFF (unlocked), PART (temperature changes allowed only), ON (no access). Unlock password is 1234.\nPackage Includes: T4 Pro thermostat, UWP mounting system, decorative cover plate, screws and anchors, two AA batteries, literature.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-TH-RTH2300\nName: Honeywell RTH2300/RTH221 Series Programmable Thermostat\nDescription: Entry-level 5-2 day programmable thermostat pre-programmed and ready to operate out of the box; user only needs to set the time and day. Backlight stays lit for 12 seconds when any button is pressed. Compressor protection engages when \"Cool On\" flashes on the display.",
+      "Description: 7-day programmable thermostat with four programmable time periods per day and separate weekday/weekend schedules. Features adaptive intelligent recovery that learns how long the HVAC system takes to reach a target temperature and turns on heating or cooling early so the home is comfortable at the scheduled time. Includes compressor protection that forces a multi-minute delay before restart to prevent damage."
+    ],
+    "latency_seconds": 5.22,
+    "error": null
+  },
+  {
+    "id": "AQ24",
+    "class": "global_thematic",
+    "question": "What patterns do you see in how Honeywell approaches product safety across its various product categories?",
+    "baseline_answer": "Honeywell approaches product safety by ensuring that its products, such as the Honeywell XNX Universal Transmitter, are certified for use in hazardous areas and compatible with various gas detectors for flammable, toxic, and oxygen gas hazards. The company emphasizes modularity and customization, allowing for over 200 unique configurations to meet specific safety needs across different industrial applications. Additionally, Honeywell provides a warranty that covers manufacturing defects, indicating a commitment to product reliability and safety.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Warranty: One-year limited warranty against manufacturing defects, excluding the battery. Honeywell will repair or replace at its option. Warranty does not cover removal or reinstallation costs and does not apply to damage caused while in the consumer's possession. For warranty service in the US, contact Honeywell Customer Relations at 1-800-468-1502 or write to 1985 Douglas Dr, Golden Valley, MN 55422.\nCopyright: 2012 Honeywell International Inc."
+    ],
+    "latency_seconds": 2.77,
+    "error": null
+  },
+  {
+    "id": "AQ25",
+    "class": "global_thematic",
+    "question": "What recurring engineering philosophies appear across the Honeywell product catalog?",
+    "baseline_answer": "I do not know.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363."
+    ],
+    "latency_seconds": 0.91,
+    "error": null
+  },
+  {
+    "id": "AQ26",
+    "class": "global_thematic",
+    "question": "What recurring engineering philosophies appear across the Honeywell and TechStore product catalogs?",
+    "baseline_answer": "I do not know.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363."
+    ],
+    "latency_seconds": 0.84,
+    "error": null
+  },
+  {
+    "id": "AQ27",
+    "class": "global_thematic",
+    "question": "What recurring engineering philosophies appear across the TechStore and Honeywell product catalogs?",
+    "baseline_answer": "I do not know.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "COMPANY INFO:\nTechStore has been serving enterprise and individual customers since 2005. We pride ourselves on delivering cutting-edge technology solutions with exceptional customer support. Visit www.techstore-catalog.com for more information.",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration."
+    ],
+    "latency_seconds": 0.99,
+    "error": null
+  },
+  {
+    "id": "AQ28",
+    "class": "global_thematic",
+    "question": "What patterns do you see in how Honeywell approaches product compatibility and user installation across its product catalog?",
+    "baseline_answer": "Honeywell approaches product compatibility and user installation by providing detailed documentation, such as installation manuals and programming guides, for its products. This ensures that users can effectively configure and integrate devices into existing systems. For example, the Honeywell BACnet Fixed Function Thermostat offers pre-loaded applications for various HVAC systems, indicating a focus on compatibility with different setups. Additionally, products like the VISTA-20P Security System require precise programming, highlighting the importance of comprehensive guides for optimal performance. Overall, Honeywell emphasizes user-friendly installation and integration through thorough documentation and configurable options across its product catalog.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration.",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS"
+    ],
+    "latency_seconds": 4.48,
+    "error": null
+  },
+  {
+    "id": "AQ29",
+    "class": "global_thematic",
+    "question": "What patterns do you see in how Honeywell approaches product design and functionality across its various product categories?",
+    "baseline_answer": "Honeywell approaches product design and functionality with a focus on configurability, integration, and compatibility across its various product categories. For instance, the Honeywell BACnet Fixed Function Thermostat is designed with multiple pre-loaded applications for different HVAC systems, emphasizing versatility and ease of integration with building automation systems. Similarly, the Honeywell XNX Universal Transmitter showcases a modular design that allows for over 200 unique configurations, highlighting adaptability to various industrial applications and compliance with safety standards. Overall, Honeywell's products reflect a commitment to advanced technology, user customization, and safety across diverse environments.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "Product ID: HW-CB-TB3026B\nName: Honeywell BACnet Fixed Function Thermostat (TB3026B)\nDescription: Configurable commercial thermostat with 19 pre-loaded applications for fan coil, heat pump, and conventional rooftop HVAC systems. Communicating intelligent sensor-controller with built-in temperature and humidity sensors. Operates as a fully functioning BACnet controller over an MS/TP LAN for integration with building automation systems. A wireless sensor variant (TB3026B-W) is also available.",
+      "Industry Applications: Upstream and downstream oil and gas, chemical, wastewater, and other industrial settings\nStandard Supply: XNX transmitter with integral wall mounting lugs, five cable entries, magnetic wand/screwdriver, Allen key, three blanking plugs, quick start guide, and manual CD. MPD or XNX EC sensors are fitted to the bottom entry if ordered with the unit; other sensors are supplied separately.\nOrdering: To order XNX parts, call Honeywell at 800-538-0363.",
+      "Product ID: HW-GD-XNX\nName: Honeywell XNX Universal Transmitter\nDescription: A high-specification universal gas transmitter compatible with a wide range of Honeywell Analytics local or remote gas detectors for flammable, toxic, and oxygen gas hazards. Uses a common platform with modular input and output options. Offers more than 200 unique configurations and is certified for hazardous areas including Zone 1 and 2, Zone 21 and 22, and North American Class I and II Division 1 or 2."
+    ],
+    "latency_seconds": 2.94,
+    "error": null
+  },
+  {
+    "id": "AQ30",
+    "class": "global_thematic",
+    "question": "What recurring engineering philosophies appear across the catalog?",
+    "baseline_answer": "The context does not provide specific recurring engineering philosophies that appear across the Honeywell catalog. Therefore, I do not know.",
+    "retrieved_contexts": [
+      "Honeywell International Inc. is a diversified technology and manufacturing company headquartered in the United States, with business units including Building Technologies, Safety and Productivity Solutions, Honeywell Analytics, and Honeywell Home. Products listed in this catalog are drawn from publicly available Honeywell documentation including installation manuals, spec sheets, and datasheets",
+      "- Relay Module: Three user-configurable relays (2 x SPCO alarm relays, 1 x SPCO fault relay), SPDT, factory-installed in display module\n- Modbus Module: Isolated RS-485 output for connection to multi-drop Modbus RTU networks\n- Foundation Fieldbus Module: Digital communications interface for multi-drop Foundation Fieldbus H1 network\nCable Entries: Five threaded ports, available as 5 x M25 (ATEX/IECEx) or 5 x 3/4\" NPT (UL/CSA)",
+      "Product ID: HW-SEC-VISTA20P\nName: Honeywell VISTA-20P Security System Control Panel\nDescription: Widely deployed commercial and residential security control panel requiring precise programming for optimal performance. The official programming manual covers data field programming, output device programming, and zone type definitions.\nDocumentation: Comprehensive Programming Guide published by Honeywell covering all aspects of VISTA-20P configuration.",
+      "Honeywell Product Catalog - Building Technologies, Sensing & Safety\n\nPRODUCT CATEGORY: HOME THERMOSTATS",
+      "PRODUCT CATEGORY: COMMERCIAL BUILDING CONTROLS"
+    ],
+    "latency_seconds": 1.15,
+    "error": null
+  }
+]

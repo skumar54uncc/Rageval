@@ -307,13 +307,94 @@ def query_graph_rag(
     if domain:
         retriever_config["query_params"] = {"domain": domain}
 
-    result = rag.search(
-        query_text=question,
-        retriever_config=retriever_config,
-        return_context=True,
-    )
+    # Attempt to split retrieval and LLM so we can measure latencies and
+    # honor semantic cache. If the retriever exposes a LangChain-style
+    # `get_relevant_documents` use that; otherwise fall back to rag.search.
+    from time import time
+    from eval.semantic_cache import check_cache, store_cache
+    from eval.metrics import tokens_from_prompt_and_response, estimate_cost
 
-    return {
-        "answer": result.answer,
-        "context": result.retriever_result,
-    }
+    try:
+        t_retr0 = time()
+        # Try common method names
+        # Try several possible retriever method names (library versions differ).
+        docs = None
+        tried = []
+        for obj in (retriever, getattr(rag, "retriever", None)):
+            if obj is None:
+                continue
+            for name in (
+                "get_relevant_documents",
+                "get_relevant_documents_sync",
+                "get_documents",
+                "retrieve",
+                "get_relevant",
+                "get_relevant_for_query",
+                "get_relevant_documents_for_query",
+            ):
+                if hasattr(obj, name):
+                    tried.append(f"{obj.__class__.__name__}.{name}")
+                    try:
+                        fn = getattr(obj, name)
+                        docs = fn(question)  # type: ignore[call-arg]
+                        break
+                    except Exception:
+                        docs = None
+            if docs is not None:
+                break
+        t_retr1 = time()
+        retrieval_latency = round(t_retr1 - t_retr0, 3)
+
+        if docs is None:
+            # Fall back: rag.search returns combined answer + context
+            t0 = time()
+            result = rag.search(
+                query_text=question,
+                retriever_config=retriever_config,
+                return_context=True,
+            )
+            elapsed = round(time() - t0, 3)
+            return {"answer": result.answer, "context": result.retriever_result, "retrieval_latency": None, "llm_latency": elapsed}
+
+        # Extract texts from retriever docs
+        contexts = [getattr(d, "page_content", str(d)) for d in docs]
+
+        # Semantic cache check
+        cache_hit = check_cache(question)
+        if cache_hit:
+            return {"answer": cache_hit["answer"], "context": cache_hit.get("contexts", contexts), "retrieval_latency": retrieval_latency, "llm_latency": 0.0, "cached": True}
+
+        # Prepare prompt and call LLM
+        joined = "\n\n---\n\n".join(f"[chunk {i + 1}] {c}" for i, c in enumerate(contexts))
+        prompt = f"Question: {question}\n\nContext:\n{joined}\n\nAnswer (use only the context above):"
+
+        t_llm0 = time()
+        result = rag.llm.invoke(prompt) if hasattr(rag, "llm") and hasattr(rag.llm, "invoke") else rag.search(query_text=question, retriever_config=retriever_config, return_context=True)
+        t_llm1 = time()
+        llm_latency = round(t_llm1 - t_llm0, 3)
+
+        # Normalize result to answer + contexts
+        if isinstance(result, dict) and "answer" in result:
+            answer = result["answer"]
+        else:
+            answer = getattr(result, "answer", str(result))
+
+        # Cost estimate
+        in_toks, out_toks = tokens_from_prompt_and_response(prompt, answer)
+        cost = estimate_cost(model, in_toks, out_toks)
+
+        # Store in semantic cache
+        try:
+            store_cache(question, answer, contexts)
+        except Exception:
+            pass
+
+        return {"answer": answer, "context": contexts, "retrieval_latency": retrieval_latency, "llm_latency": llm_latency, "llm_cost_usd": cost, "cached": False}
+    except Exception:
+        # Safe fallback to original behavior
+        result = rag.search(
+            query_text=question,
+            retriever_config=retriever_config,
+            return_context=True,
+        )
+        return {"answer": result.answer, "context": result.retriever_result, "retrieval_latency": None, "llm_latency": None}

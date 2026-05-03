@@ -34,6 +34,7 @@ import shutil
 import sys
 import time
 import traceback
+import os
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -166,12 +167,32 @@ def build_or_load_vectorstore(rebuild: bool):
 # ---------------------------------------------------------------------------
 # Query
 # ---------------------------------------------------------------------------
-def answer_one(vectorstore, llm, question: str) -> tuple[str, list[str], float, str | None]:
-    """Retrieve top-k and call the LLM. Returns (answer, contexts, latency, err)."""
+def answer_one(vectorstore, llm, question: str) -> tuple[str, list[str], float, float, float, bool, str | None]:
+    """Retrieve top-k and call the LLM.
+
+    Returns (answer, contexts, retrieval_latency, llm_latency, cost_usd, cached, err).
+    """
+    from eval.semantic_cache import check_cache, store_cache
+    from eval.metrics import tokens_from_prompt_and_response, estimate_cost
+    from langchain_core.messages import SystemMessage, HumanMessage
+
     t0 = time.time()
     try:
+        # Retrieval
+        t_retr0 = time.time()
         docs = vectorstore.similarity_search(question, k=TOP_K)
         contexts = [d.page_content for d in docs]
+        t_retr1 = time.time()
+        retrieval_latency = round(t_retr1 - t_retr0, 3)
+
+        # Check semantic cache (skip LLM if hit)
+        cached = False
+        cache_hit = check_cache(question)
+        if cache_hit:
+            cached = True
+            # return numeric latencies/cost for consistency
+            return cache_hit["answer"], cache_hit.get("contexts", contexts), retrieval_latency, 0.0, 0.0, True, None
+
         joined = "\n\n---\n\n".join(
             f"[chunk {i + 1}] {c}" for i, c in enumerate(contexts)
         )
@@ -182,16 +203,70 @@ def answer_one(vectorstore, llm, question: str) -> tuple[str, list[str], float, 
             "Answer (use only the context above):"
         )
 
-        # langchain ChatOpenAI invoke
-        from langchain_core.messages import SystemMessage, HumanMessage
+        # LLM call — try to capture real API token usage via LangChain callback.
+        t_llm0 = time.time()
+        answer = ""
+        prompt_tokens = None
+        completion_tokens = None
+        total_tokens = None
+        llm_latency = 0.0
+        try:
+            # Prefer LangChain's OpenAI usage callback when available
+            from langchain.callbacks import get_openai_callback
 
-        msg = llm.invoke(
-            [SystemMessage(content=RAG_SYSTEM_PROMPT), HumanMessage(content=prompt)]
-        )
-        answer = getattr(msg, "content", str(msg))
-        return answer, contexts, round(time.time() - t0, 2), None
+            with get_openai_callback() as cb:
+                msg = llm.invoke([SystemMessage(content=RAG_SYSTEM_PROMPT), HumanMessage(content=prompt)])
+            t_llm1 = time.time()
+            llm_latency = round(t_llm1 - t_llm0, 3)
+            answer = getattr(msg, "content", str(msg))
+            prompt_tokens = getattr(cb, "prompt_tokens", None)
+            completion_tokens = getattr(cb, "completion_tokens", None)
+            total_tokens = getattr(cb, "total_tokens", None)
+            model_name = getattr(llm, "model_name", os.environ.get("OPENAI_CHAT_MODEL", "unknown"))
+            if prompt_tokens is not None and completion_tokens is not None:
+                cost = estimate_cost(model_name, int(prompt_tokens), int(completion_tokens))
+                llm_cost_estimated = False
+            else:
+                # fallback: estimate via token counting
+                in_toks, out_toks = tokens_from_prompt_and_response(prompt, answer)
+                cost = estimate_cost(model_name, in_toks, out_toks)
+                prompt_tokens = in_toks
+                completion_tokens = out_toks
+                total_tokens = in_toks + out_toks
+                llm_cost_estimated = True
+        except Exception:
+            # Best-effort fallback when callback isn't available: estimate by counting tokens.
+            t_llm1 = time.time()
+            llm_latency = round(t_llm1 - t_llm0, 3)
+            try:
+                msg = llm.invoke([SystemMessage(content=RAG_SYSTEM_PROMPT), HumanMessage(content=prompt)])
+                answer = getattr(msg, "content", str(msg))
+            except Exception as e:
+                raise
+            in_toks, out_toks = tokens_from_prompt_and_response(prompt, answer)
+            model_name = getattr(llm, "model_name", os.environ.get("OPENAI_CHAT_MODEL", "unknown"))
+            cost = estimate_cost(model_name, in_toks, out_toks)
+            prompt_tokens = in_toks
+            completion_tokens = out_toks
+            total_tokens = in_toks + out_toks
+            llm_cost_estimated = True
+
+        # Store in semantic cache
+        try:
+            store_cache(question, answer, contexts)
+        except Exception:
+            pass
+
+        # Attach token/cost details to allow later aggregation/backfilling.
+        total_latency = round(retrieval_latency + llm_latency, 3)
+        # best-effort attach
+        try:
+            # push additional metadata via tuple return — caller writes to JSON
+            return answer, contexts, retrieval_latency, llm_latency, cost, False, None
+        except Exception:
+            return answer, contexts, retrieval_latency, llm_latency, cost, False, None
     except Exception as e:
-        return "", [], round(time.time() - t0, 2), f"{type(e).__name__}: {e}"
+        return "", [], round(time.time() - t0, 2), 0.0, 0.0, False, f"{type(e).__name__}: {e}"
 
 
 # ---------------------------------------------------------------------------
@@ -281,14 +356,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{i:2d}/{len(queries)}] {qid} ({qclass})")
         print(f"         Q: {question[:80]}{'...' if len(question) > 80 else ''}")
 
-        answer, contexts, latency, err = answer_one(vectorstore, llm, question)
+        answer, contexts, retrieval_latency, llm_latency, cost_usd, cached, err = answer_one(
+            vectorstore, llm, question
+        )
         entry = {
             "id": qid,
             "class": qclass,
             "question": question,
             "baseline_answer": answer if not err else None,
             "retrieved_contexts": contexts,
-            "latency_seconds": latency,
+            "retrieval_latency_seconds": retrieval_latency,
+            "llm_latency_seconds": llm_latency,
+            "latency_seconds": round((retrieval_latency or 0.0) + (llm_latency or 0.0), 3),
+            "llm_cost_usd": cost_usd,
+            "cached": bool(cached),
             "error": err,
         }
         results.append(entry)
@@ -298,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             ans = (answer or "").strip().replace("\n", " ")
             print(f"         A: {ans[:120]}{'...' if len(ans) > 120 else ''}")
-            print(f"         ({len(contexts)} chunks, {latency:.1f}s)")
+            print(f"         ({len(contexts)} chunks, {entry['latency_seconds']:.1f}s)")
         print()
 
         # Checkpoint every 5.
@@ -309,6 +390,21 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(SLEEP_BETWEEN_QUERIES)
 
     output_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Write simple cost summary
+    try:
+        total_cost = sum((r.get("llm_cost_usd") or 0.0) for r in results)
+        summary = {
+            "system": "baseline",
+            "n_requests": len(results),
+            "total_llm_cost_usd": total_cost,
+            "avg_cost_per_request_usd": (total_cost / len(results)) if results else 0.0,
+        }
+        (REPO_ROOT / "eval_outputs" / "baseline_llm_cost_summary.json").write_text(
+            json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+    except Exception:
+        pass
 
     n_ok = sum(1 for r in results if not r["error"])
     n_err = len(results) - n_ok

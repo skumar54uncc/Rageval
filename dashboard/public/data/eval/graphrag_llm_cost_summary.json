@@ -1,0 +1,6 @@
+{
+  "system": "graphrag",
+  "n_requests": 30,
+  "total_llm_cost_usd": 0.0,
+  "avg_cost_per_request_usd": 0.0
+}

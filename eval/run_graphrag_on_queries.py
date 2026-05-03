@@ -81,6 +81,10 @@ def _run_one(driver, question: str) -> dict[str, Any]:
                 or result.get("contexts")
                 or []
             )
+            retrieval_latency = result.get("retrieval_latency")
+            llm_latency = result.get("llm_latency")
+            llm_cost = result.get("llm_cost_usd") or 0.0
+            cached = bool(result.get("cached"))
         else:
             answer = getattr(result, "answer", None) or str(result)
             raw_ctx = getattr(result, "retriever_result", None) or []
@@ -95,12 +99,16 @@ def _run_one(driver, question: str) -> dict[str, Any]:
                     contexts.append(str(item))
             except TypeError:
                 contexts = [str(raw_ctx)]
-        return {"answer": answer, "contexts": contexts, "error": None}
+        return {"answer": answer, "contexts": contexts, "error": None, "retrieval_latency": retrieval_latency, "llm_latency": llm_latency, "llm_cost_usd": llm_cost, "cached": cached}
     except Exception as e:
         return {
             "answer": None,
             "contexts": [],
             "error": f"{type(e).__name__}: {e}",
+            "retrieval_latency": None,
+            "llm_latency": None,
+            "llm_cost_usd": 0.0,
+            "cached": False,
         }
 
 
@@ -164,7 +172,11 @@ def main(argv: list[str] | None = None) -> int:
                 "graphrag_answer": out["answer"],
                 "retrieved_contexts": out["contexts"],
                 "error": out["error"],
+                "retrieval_latency_seconds": out.get("retrieval_latency"),
+                "llm_latency_seconds": out.get("llm_latency"),
                 "latency_seconds": round(elapsed, 2),
+                "llm_cost_usd": out.get("llm_cost_usd", 0.0),
+                "cached": bool(out.get("cached", False)),
             }
             results.append(entry)
 
@@ -173,7 +185,11 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 ans = (out["answer"] or "").strip().replace("\n", " ")
                 print(f"         A: {ans[:120]}{'...' if len(ans) > 120 else ''}")
-                print(f"         ({len(out['contexts'])} ctx items, {elapsed:.1f}s)")
+                print(f"         ({len(out['contexts'])} ctx items, {entry['latency_seconds']:.1f}s)")
+                if entry.get("retrieval_latency_seconds") is not None:
+                    print(f"         (retrieval: {entry['retrieval_latency_seconds']:.3f}s, llm: {entry['llm_latency_seconds'] or 0.0:.3f}s)")
+                if entry.get("llm_cost_usd"):
+                    print(f"         (llm cost: ${entry['llm_cost_usd']:.6f})")
             print()
 
             if i % 5 == 0:
@@ -198,6 +214,21 @@ def main(argv: list[str] | None = None) -> int:
             driver.close()
         except Exception:
             pass
+
+    # Write simple cost summary for GraphRAG
+    try:
+        total_cost = sum((r.get("llm_cost_usd") or 0.0) for r in results)
+        summary = {
+            "system": "graphrag",
+            "n_requests": len(results),
+            "total_llm_cost_usd": total_cost,
+            "avg_cost_per_request_usd": (total_cost / len(results)) if results else 0.0,
+        }
+        (REPO_ROOT / "eval_outputs" / "graphrag_llm_cost_summary.json").write_text(
+            json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+    except Exception:
+        pass
 
     n_ok = sum(1 for r in results if not r["error"])
     n_err = len(results) - n_ok

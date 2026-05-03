@@ -249,15 +249,123 @@ export async function loadDashboardSnapshot(
   const bClass = parseByClassFile(await readText(f.baseByClass));
   const mergedClass = mergeByClass(gClass, bClass);
 
+  function makeSummary(arr: any[]) {
+    const n = arr.length;
+    if (!n) return null;
+    let total_llm = 0;
+    let total_llm_lat = 0;
+    let total_retr_lat = 0;
+    let cached_hits = 0;
+    let ll_lat_count = 0;
+    let retr_lat_count = 0;
+    for (const r of arr) {
+      const c = r.llm_cost_usd || r.llm_cost || 0;
+      total_llm += c;
+      if (r.llm_latency_seconds != null) {
+        total_llm_lat += Number(r.llm_latency_seconds || 0);
+        ll_lat_count += 1;
+      }
+      if (r.retrieval_latency_seconds != null) {
+        total_retr_lat += Number(r.retrieval_latency_seconds || 0);
+        retr_lat_count += 1;
+      }
+      if (r.cached) cached_hits += 1;
+    }
+    return {
+      system: "",
+      n_requests: n,
+      total_llm_cost_usd: total_llm,
+      avg_llm_latency_seconds: ll_lat_count ? total_llm_lat / ll_lat_count : null,
+      avg_retrieval_latency_seconds: retr_lat_count ? total_retr_lat / retr_lat_count : null,
+      cached_hits,
+    };
+  }
+
   let kg: KGSummary | null = null;
   if (await fileExists("graph_extraction_summary.json")) {
     kg = await readJson<KGSummary>("graph_extraction_summary.json");
+  }
+
+  // Try to compute simple LLM summaries (avg retrieval/llm latency + total cost)
+  let llmSummary: DashboardSnapshot["llmSummary"] | undefined = undefined;
+  try {
+    const rawFilesByPreset = {
+      handwritten: {
+        baseline: [
+          "baseline_autoq_rag_results_costs_estimated.json",
+          "baseline_rag_results.json",
+          "baseline_autoq_rag_results.json",
+        ],
+        graphrag: [
+          "graphrag_autoq_synthesized_results_costs_estimated.json",
+          "graphrag_autoq_results.json",
+          "graphrag_autoq_synthesized_results.json",
+        ],
+      },
+      autoq: {
+        baseline: [
+          "baseline_autoq_rag_results_costs_estimated.json",
+          "baseline_autoq_rag_results.json",
+          "baseline_rag_results.json",
+        ],
+        graphrag: [
+          "graphrag_autoq_synthesized_results_costs_estimated.json",
+          "graphrag_autoq_synthesized_results.json",
+          "graphrag_autoq_results.json",
+        ],
+      },
+    } as const;
+
+    const files = rawFilesByPreset[preset];
+    const readFirstExisting = async (candidates: readonly string[]) => {
+      for (const candidate of candidates) {
+        if (await fileExists(candidate)) return await readJson<any[]>(candidate);
+      }
+      return null;
+    };
+
+    const braw = await readFirstExisting(files.baseline);
+    const graw = await readFirstExisting(files.graphrag);
+    if (braw) {
+      const s = makeSummary(braw);
+      if (!llmSummary) llmSummary = {};
+      if (s) llmSummary.baseline = { ...s, system: "baseline" } as any;
+    }
+    if (graw) {
+      const s = makeSummary(graw);
+      if (!llmSummary) llmSummary = {};
+      if (s) llmSummary.graphrag = { ...s, system: "graphrag" } as any;
+    }
+  } catch (e) {
+    // ignore
   }
 
   const perQuestion = parsePerQuestion(await readText(f.perQ));
   const jointFailures = (await fileExists(f.joint))
     ? parsePerQuestion(await readText(f.joint)).map(perQToJoint)
     : [];
+
+  // Raw JSON results (if synced) for more detailed per-request metrics
+  let rawGraphResults: any[] | undefined = undefined;
+  let rawBaselineResults: any[] | undefined = undefined;
+  let costSummary: any | undefined = undefined;
+  try {
+    if (await fileExists("graphrag_autoq_synthesized_results_costs_estimated.json")) {
+      rawGraphResults = await readJson<any[]>("graphrag_autoq_synthesized_results_costs_estimated.json");
+    } else if (await fileExists("graphrag_autoq_synthesized_results.json")) {
+      rawGraphResults = await readJson<any[]>("graphrag_autoq_synthesized_results.json");
+    }
+    if (await fileExists("baseline_autoq_rag_results_costs_estimated.json")) {
+      rawBaselineResults = await readJson<any[]>("baseline_autoq_rag_results_costs_estimated.json");
+    } else if (await fileExists("baseline_autoq_rag_results.json")) {
+      rawBaselineResults = await readJson<any[]>("baseline_autoq_rag_results.json");
+    }
+    if (await fileExists("cost_summary.json")) {
+      costSummary = await readJson<any>("cost_summary.json");
+    }
+  } catch (e) {
+    // ignore
+  }
 
   const note =
     preset === "autoq"
@@ -276,6 +384,10 @@ export async function loadDashboardSnapshot(
     perQuestion,
     jointFailures,
     kg,
+    llmSummary,
+    rawGraphResults,
+    rawBaselineResults,
+    costSummary,
     figures: {
       metricsByClass: "/data/eval/figures/fig_metrics_by_class.png",
       winrateHeatmap: "/data/eval/figures/fig_winrate_heatmap.png",

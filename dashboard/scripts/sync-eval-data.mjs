@@ -22,6 +22,12 @@ const FILES = [
   "win_rate_by_class.csv",
   "graphrag_vs_baseline_perq.csv",
   "joint_failures.csv",
+  "baseline_rag_results.json",
+  "graphrag_autoq_results.json",
+  "baseline_autoq_rag_results.json",
+  "graphrag_autoq_synthesized_results.json",
+  "baseline_autoq_rag_results_costs_estimated.json",
+  "graphrag_autoq_synthesized_results_costs_estimated.json",
   "graphrag_autoq_ragas_overall.csv",
   "baseline_autoq_ragas_overall.csv",
   "graphrag_autoq_ragas_by_class.csv",
@@ -32,6 +38,10 @@ const FILES = [
   "joint_failures_autoq.csv",
   "graph_extraction_summary.json",
   "REPORT.md",
+  "cost_summary.json",
+  "baseline_llm_cost_summary.json",
+  "graphrag_llm_cost_summary.json",
+  "semantic_cache.jsonl",
 ];
 
 const FIGURES = [

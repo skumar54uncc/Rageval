@@ -82,4 +82,31 @@ export type DashboardSnapshot = {
     winrateHeatmap: string;
     latency: string;
   };
+  llmSummary?: {
+    baseline?: {
+      system: string;
+      n_requests: number;
+      total_llm_cost_usd: number;
+      avg_llm_latency_seconds?: number | null;
+      avg_retrieval_latency_seconds?: number | null;
+      cached_hits?: number;
+    };
+    graphrag?: {
+      system: string;
+      n_requests: number;
+      total_llm_cost_usd: number;
+      avg_llm_latency_seconds?: number | null;
+      avg_retrieval_latency_seconds?: number | null;
+      cached_hits?: number;
+    };
+  };
+  rawGraphResults?: any[];
+  rawBaselineResults?: any[];
+  costSummary?: {
+    estimated: boolean;
+    files: Record<string, { n_rows: number; estimated_cost_usd: number }>;
+    total_cost_usd: number;
+    total_queries: number;
+    mean_cost_per_query_usd?: number;
+  };
 };

@@ -48,15 +48,22 @@ export function ClassHeatmap({ rows }: { rows: WinByClassRow[] }) {
                   "rounded border border-zinc-200 bg-zinc-100 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400";
 
                 if (v !== null) {
-                  if (v >= 0.55)
+                  // Sequential blue scale: 0% = very light gray, 100% = strong blue
+                  if (v < 0.1)
                     cellCls =
-                      "rounded border border-emerald-200 bg-emerald-50 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-emerald-900 dark:border-emerald-900/80 dark:bg-emerald-950/50 dark:text-emerald-200/95";
-                  else if (v <= 0.45)
+                      "rounded border border-zinc-300 bg-zinc-50 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400";
+                  else if (v < 0.25)
                     cellCls =
-                      "rounded border border-rose-200 bg-rose-50 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-rose-900 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-200/95";
+                      "rounded border border-blue-100 bg-blue-50 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-blue-700 dark:border-blue-900/50 dark:bg-blue-950/30 dark:text-blue-300";
+                  else if (v < 0.5)
+                    cellCls =
+                      "rounded border border-blue-300 bg-blue-100 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-blue-800 dark:border-blue-700/60 dark:bg-blue-900/40 dark:text-blue-200";
+                  else if (v < 0.75)
+                    cellCls =
+                      "rounded border border-blue-500 bg-blue-300 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-blue-900 dark:border-blue-600 dark:bg-blue-700/60 dark:text-blue-50";
                   else
                     cellCls =
-                      "rounded border border-zinc-200 bg-zinc-100 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-zinc-800 dark:border-zinc-700/70 dark:bg-zinc-900 dark:text-zinc-300";
+                      "rounded border border-blue-700 bg-blue-600 px-2 py-2 text-center font-mono text-[11px] tabular-nums text-white dark:border-blue-600 dark:bg-blue-600 dark:text-white";
                 }
 
                 return (
@@ -64,7 +71,7 @@ export function ClassHeatmap({ rows }: { rows: WinByClassRow[] }) {
                     <div
                       className={cellCls}
                       title={
-                        v === null ? "n/a" : `${(v * 100).toFixed(0)}% GraphRAG wins (normalized)`
+                        v === null ? "n/a" : `${(v * 100).toFixed(0)}% GraphRAG wins`
                       }
                     >
                       {v === null ? "—" : `${(v * 100).toFixed(0)}%`}
@@ -77,7 +84,7 @@ export function ClassHeatmap({ rows }: { rows: WinByClassRow[] }) {
         </tbody>
       </table>
       <p className="mt-3 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-600">
-        Cell = GraphRAG win rate (&gt;55% favorable, &lt;45% unfavorable, vs tie band).
+        Sequential blue scale: light gray = low win rate, strong blue = high win rate. GraphRAG dominates on multi-hop queries (global thematic, local global), trails on single-fact lookups (local specific).
       </p>
       {rows.length === 0 && (
         <p className="mt-4 text-sm text-zinc-500">No rows in synced CSV.</p>

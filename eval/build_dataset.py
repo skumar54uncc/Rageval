@@ -261,6 +261,10 @@ def _load_paired_dataset(
                 "class": gt_row.get("class"),
                 "question": row.get("question") or gt_row.get("question") or "",
                 "latency_seconds": row.get("latency_seconds"),
+                "retrieval_latency_seconds": row.get("retrieval_latency_seconds"),
+                "llm_latency_seconds": row.get("llm_latency_seconds"),
+                "llm_cost_usd": row.get("llm_cost_usd") or row.get("llm_cost") or 0.0,
+                "cached": bool(row.get("cached", False)),
             }
         )
 
