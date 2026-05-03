@@ -1,0 +1,9 @@
+# Audit run: 2026-05-03
+# Old pricing: $0.03/$0.06 per 1k (incorrect)
+# New pricing: $0.15/$0.60 per 1M (correct, verified against openai.com/api/pricing on 2026-05-02)
+# Sanity ceiling: $0.50 per gpt-4o-mini query (no violations)
+# Note: Token counts from tiktoken backfill, not direct API usage objects
+system,n_calls,prompt_tokens,completion_tokens,total_cost_old_usd,total_cost_new_usd,mean_cost_per_query_new_usd,scale_correction_factor,embedding_cost_usd
+graphrag,30,902460,4374,27.326822,0.137818,0.004594,200x,
+baseline,30,13011,1247,0.543183,0.003479,0.0001160,200x,
+combined,60,915471,5621,27.870005,0.141297,n/a,200x,

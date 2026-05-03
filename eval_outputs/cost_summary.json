@@ -1,0 +1,30 @@
+{
+  "graphrag_generation": {
+    "n_calls": 30,
+    "model": "gpt-4o-mini",
+    "prompt_tokens": 902131,
+    "completion_tokens": 4162,
+    "cost_usd": 0.13781800000000002
+  },
+  "baseline_generation": {
+    "n_calls": 30,
+    "model": "gpt-4o-mini",
+    "prompt_tokens": 13012,
+    "completion_tokens": 2547,
+    "cost_usd": 0.003479
+  },
+  "ragas_judge": {
+    "n_calls": null,
+    "cost_usd": null,
+    "note": "Judge costs not currently captured. Future work."
+  },
+  "totals": {
+    "system_cost_usd": 0.14129700000000003,
+    "evaluation_cost_usd": null,
+    "grand_total_usd": 0.14129700000000003
+  },
+  "verified_pricing_date": "2026-05-02",
+  "estimated": true,
+  "estimation_note": "Token counts from tiktoken backfill, not direct API usage objects",
+  "diagnostic_note": "GraphRAG mean prompt size is 30,072 tokens vs baseline 434 (70x). Cost is now correct, but token volume is high \u2014 investigate retrieval depth/top-k as separate work."
+}
